@@ -65,9 +65,7 @@ export function ExpenseProvider({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    Boolean(getAuthToken() || loadFromStorage(STORAGE_KEYS.auth, false))
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(getAuthToken()));
   const [authLoading, setAuthLoading] = useState(false);
 
   const [expenses, setExpenses] = useState(() => loadFromStorage(STORAGE_KEYS.expenses, INITIAL_EXPENSES));
@@ -166,7 +164,12 @@ export function ExpenseProvider({ children }) {
 
   useEffect(() => {
     if (getAuthToken()) {
-      hydrateFromBackend();
+      hydrateFromBackend().then((ok) => {
+        if (!ok) {
+          setAuthToken('');
+          setIsAuthenticated(false);
+        }
+      });
     }
   }, [hydrateFromBackend]);
 
