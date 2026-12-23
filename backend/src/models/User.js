@@ -1,0 +1,34 @@
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+
+const userSchema = new mongoose.Schema(
+  {
+    company: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Company',
+      required: true,
+    },
+    department: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Department',
+    },
+    employeeId: { type: String, required: true, unique: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    passwordHash: { type: String, required: true, select: false },
+    title: { type: String, trim: true, default: '' },
+    phone: { type: String, trim: true, default: '' },
+    role: {
+      type: String,
+      enum: ['Employee', 'Manager'],
+      default: 'Employee',
+    },
+  },
+  { timestamps: true }
+);
+
+userSchema.methods.comparePassword = async function (candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.passwordHash);
+};
+
+export const User = mongoose.model('User', userSchema);
