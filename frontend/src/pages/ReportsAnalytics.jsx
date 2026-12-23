@@ -63,7 +63,13 @@ function ReportTooltip({ active, payload, label }) {
 }
 
 export function ReportsAnalytics() {
-  const { expenses, settings, addToast, setSelectedExpenseId } = useExpenses();
+  const {
+    visibleExpenses: expenses,
+    role,
+    settings,
+    addToast,
+    setSelectedExpenseId,
+  } = useExpenses();
 
   const isDark = settings.theme === 'dark';
   const axisTickColor = isDark ? '#94a3b8' : '#64748b';

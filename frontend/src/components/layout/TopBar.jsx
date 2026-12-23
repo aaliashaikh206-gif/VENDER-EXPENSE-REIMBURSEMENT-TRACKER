@@ -19,6 +19,7 @@ const PAGE_TITLES = {
   dashboard: 'Dashboard',
   submit: 'Submit Expense',
   expenses: 'All Expenses',
+  myExpenses: 'My Expenses',
   approvals: 'Approval Queue',
   reports: 'Reports & Analytics',
   departments: 'Departments',
@@ -64,7 +65,9 @@ export function TopBar({ onOpenMobile }) {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (globalSearch.trim()) {
-      navigateTo('expenses', { filterPreset: { search: globalSearch.trim() } });
+      navigateTo(role === ROLES.MANAGER ? 'expenses' : 'myExpenses', {
+        filterPreset: { search: globalSearch.trim() },
+      });
     }
   };
 

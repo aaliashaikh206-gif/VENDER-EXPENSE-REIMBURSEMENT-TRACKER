@@ -65,8 +65,15 @@ function CustomTooltip({ active, payload, label }) {
 }
 
 export function Dashboard() {
-  const { expenses, stats, profile, role, navigateTo, setSelectedExpenseId, settings } =
-    useExpenses();
+  const {
+    visibleExpenses: expenses,
+    visibleStats: stats,
+    profile,
+    role,
+    navigateTo,
+    setSelectedExpenseId,
+    settings,
+  } = useExpenses();
 
   const isDark = settings.theme === 'dark';
   const axisTickColor = isDark ? '#94a3b8' : '#64748b';
@@ -172,14 +179,16 @@ export function Dashboard() {
               <FilePlus2 className="w-4 h-4" />
               Submit Expense
             </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('approvals')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
-            >
-              <ClipboardCheck className="w-4 h-4" />
-              Review Queue ({stats.pendingCount})
-            </button>
+            {role === ROLES.MANAGER && (
+              <button
+                type="button"
+                onClick={() => navigateTo('approvals')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+              >
+                <ClipboardCheck className="w-4 h-4" />
+                Review Queue ({stats.pendingCount})
+              </button>
+            )}
           </div>
         </div>
       </div>

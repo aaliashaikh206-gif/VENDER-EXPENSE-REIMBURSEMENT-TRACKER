@@ -22,7 +22,7 @@ import { exportExpensesToCSV, formatDate, formatINR, getInitials } from '../util
 
 export function AllExpenses() {
   const {
-    expenses,
+    visibleExpenses: expenses,
     role,
     settings,
     globalSearch,
@@ -160,7 +160,7 @@ export function AllExpenses() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold text-navy-950 dark:text-white tracking-tight">
-            All Expenses
+            {role === ROLES.MANAGER ? 'All Expenses' : 'My Expenses'}
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Showing <strong className="text-slate-800 dark:text-white">{filtered.length}</strong> of{' '}
