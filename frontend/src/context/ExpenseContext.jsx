@@ -657,35 +657,14 @@ export function ExpenseProvider({ children }) {
   );
 
   const switchRole = useCallback(
-    async (nextRole) => {
-      if (nextRole !== ROLES.EMPLOYEE && nextRole !== ROLES.MANAGER) return;
-      if (backendConnected) {
-        try {
-          const res = await api.auth.switchRole(nextRole);
-          setAuthToken(res.token);
-        } catch {
-          // ignore if offline
-        }
-      }
-      setRole(nextRole);
-      if (
-        nextRole === ROLES.EMPLOYEE &&
-        ['/all-expenses', '/approval-queue', '/departments'].includes(location.pathname)
-      ) {
-        navigate('/dashboard');
-      } else if (nextRole === ROLES.MANAGER && location.pathname === '/my-expenses') {
-        navigate('/all-expenses');
-      }
+    async (_nextRole) => {
       addToast({
-        type: 'info',
-        title: `Switched to ${nextRole} Mode`,
-        message:
-          nextRole === ROLES.MANAGER
-            ? 'You now have Manager access to All Expenses, Approval Queue, and Departments.'
-            : 'Viewing as Employee. You now see only your own expenses and reports.',
+        type: 'error',
+        title: 'Role change unavailable',
+        message: 'Roles can only be assigned by an authorized administrator.',
       });
     },
-    [addToast, backendConnected, location.pathname, navigate]
+    [addToast]
   );
 
   const resetDemoData = useCallback(async () => {

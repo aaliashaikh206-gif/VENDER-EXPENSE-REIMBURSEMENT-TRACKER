@@ -34,8 +34,6 @@ export function LoginSignup({ initialMode = 'login' }) {
   const [loginPassword, setLoginPassword] = useState('');
   const [resetOpen, setResetOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
-  const [resetEmployeeId, setResetEmployeeId] = useState('');
-  const [resetPassword, setResetPassword] = useState('');
   const [resetSuccess, setResetSuccess] = useState('');
 
   // Signup state
@@ -75,8 +73,8 @@ export function LoginSignup({ initialMode = 'login' }) {
       setError('Full name, email, and password are required.');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
     const res = await register({
@@ -94,14 +92,13 @@ export function LoginSignup({ initialMode = 'login' }) {
     e.preventDefault();
     setError('');
     setResetSuccess('');
-    if (!resetEmail.trim() || !resetEmployeeId.trim() || resetPassword.length < 6) {
-      setError('Enter your email, employee ID, and a new password of at least 6 characters.');
+    if (!resetEmail.trim()) {
+      setError('Enter your registered work email.');
       return;
     }
     try {
-      const result = await api.auth.resetPassword(resetEmail.trim(), resetEmployeeId.trim(), resetPassword);
+      const result = await api.auth.forgotPassword(resetEmail.trim());
       setResetSuccess(result.message);
-      setResetPassword('');
     } catch (err) {
       setError(err.message);
     }
@@ -177,7 +174,7 @@ export function LoginSignup({ initialMode = 'login' }) {
                     <div className="mb-5">
                       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-400">Account recovery</p>
                       <h2 className="mt-1 text-xl font-bold text-white">Reset your password</h2>
-                      <p className="mt-1 text-xs text-slate-400">Enter the email and employee ID linked to your account.</p>
+                      <p className="mt-1 text-xs text-slate-400">Enter your registered email address. If the account exists, we will send a secure reset link.</p>
                     </div>
                     {resetSuccess && (
                       <div className="mb-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
@@ -192,20 +189,6 @@ export function LoginSignup({ initialMode = 'login' }) {
                         placeholder="Registered work email"
                         className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
                       />
-                      <input
-                        type="text"
-                        value={resetEmployeeId}
-                        onChange={(event) => setResetEmployeeId(event.target.value)}
-                        placeholder="Employee ID (for example EMP-1234)"
-                        className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
-                      />
-                      <input
-                        type="password"
-                        value={resetPassword}
-                        onChange={(event) => setResetPassword(event.target.value)}
-                        placeholder="New password (min. 6 characters)"
-                        className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
-                      />
                     </div>
                     {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
                     <div className="mt-5 flex justify-end gap-2">
@@ -213,7 +196,7 @@ export function LoginSignup({ initialMode = 'login' }) {
                         Cancel
                       </button>
                       <button type="submit" className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-500">
-                        Reset Password
+                        Send Reset Link
                       </button>
                     </div>
                   </form>
@@ -448,7 +431,7 @@ export function LoginSignup({ initialMode = 'login' }) {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Min. 6 characters"
+                      placeholder="Min. 8 characters"
                       className="w-full h-11 pl-10 pr-11 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-royal-600 focus:bg-white dark:focus:bg-slate-900 text-sm text-slate-900 dark:text-white outline-none transition-all"
                     />
                     <button

@@ -46,6 +46,8 @@ app.post('/api/seed/reset', protect, requireManager, async (_req, res, next) => 
 
 app.use(errorHandler);
 
+export { app };
+
 async function startServer() {
   try {
     await connectDB();
@@ -58,4 +60,10 @@ async function startServer() {
   }
 }
 
-startServer();
+const isDirectRun =
+  process.argv[1] &&
+  import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop());
+
+if (isDirectRun) {
+  startServer();
+}

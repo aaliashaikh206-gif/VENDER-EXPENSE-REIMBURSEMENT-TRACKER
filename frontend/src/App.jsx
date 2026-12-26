@@ -13,6 +13,7 @@ import { Settings } from './pages/Settings';
 import { LoginSignup } from './pages/LoginSignup';
 import { Admin } from './pages/Admin';
 import { AdminShell } from './components/layout/AdminShell';
+import { ResetPassword } from './pages/ResetPassword';
 
 function ProtectedShell({ children }) {
   const { isAuthenticated } = useExpenses();
@@ -66,6 +67,7 @@ export default function App() {
             isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginSignup initialMode="signup" />
           }
         />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         <Route
           path="/dashboard"
