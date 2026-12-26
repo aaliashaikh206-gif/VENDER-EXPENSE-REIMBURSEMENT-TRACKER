@@ -49,7 +49,7 @@ const TABS = [
   { id: 'company', label: 'Company Info', icon: Building2 },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'theme', label: 'Theme Preferences', icon: Palette },
-  { id: 'role', label: 'Account Role', icon: ShieldCheck },
+  { id: 'role', label: 'Demo Role', icon: ShieldCheck },
 ];
 
 export function Settings() {
@@ -517,17 +517,94 @@ export function Settings() {
             </div>
           )}
 
-          {/* Account Role */}
+          {/* DEMO ROLE */}
           {activeTab === 'role' && (
             <div className="space-y-6">
               <div className="border-b border-slate-200/80 dark:border-slate-800 pb-4">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Account Role</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Your permissions are assigned by the system administrator.</p>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Demo Role Selection
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Test both perspectives of the reimbursement workflow with a single click.
+                </p>
               </div>
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700 p-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Assigned role</p>
-                <p className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{role}</p>
-                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">This role is enforced on the server and cannot be changed from this settings page.</p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => switchRole(ROLES.EMPLOYEE)}
+                  className={`text-left p-5 rounded-2xl border-2 transition-all ${
+                    role === ROLES.EMPLOYEE
+                      ? 'border-royal-600 bg-royal-50/60 dark:bg-blue-950/30'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-blue-100 text-royal-700 dark:bg-blue-900/60 dark:text-blue-300">
+                      <UserCircle2 className="w-6 h-6" />
+                    </div>
+                    {role === ROLES.EMPLOYEE && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-royal-600 text-white text-[11px] font-bold">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
+                    Employee Mode
+                  </h4>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Submit new vendor expenses, upload receipts, track claim statuses, and view
+                    analytics. Approval actions are locked in read-only mode.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => switchRole(ROLES.MANAGER)}
+                  className={`text-left p-5 rounded-2xl border-2 transition-all ${
+                    role === ROLES.MANAGER
+                      ? 'border-navy-950 dark:border-royal-500 bg-indigo-50/70 dark:bg-indigo-950/30'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-navy-950 text-white">
+                      <Briefcase className="w-6 h-6" />
+                    </div>
+                    {role === ROLES.MANAGER && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-navy-950 dark:bg-royal-600 text-white text-[11px] font-bold">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
+                    Manager Mode
+                  </h4>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Full access to the Approval Queue — inspect uploaded receipts, approve valid
+                    claims, or reject requests with recorded feedback.
+                  </p>
+                </button>
+              </div>
+
+              {/* Reset Demo Data */}
+              <div className="pt-5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Reset Demo Workspace Data
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Restore all sample expenses, notifications, department budgets, and preferences.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="btn-danger text-xs"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  Reset Demo Data
+                </button>
               </div>
             </div>
           )}

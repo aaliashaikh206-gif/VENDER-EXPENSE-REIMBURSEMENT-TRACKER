@@ -43,15 +43,10 @@ async function request(path, options = {}) {
 export const api = {
   auth: {
     demoLogin: () => request('/auth/demo-login', { method: 'POST' }),
-    forgotPassword: (email) =>
-      request('/auth/forgot-password', {
-        method: 'POST',
-        body: JSON.stringify({ email }),
-      }),
-    resetPassword: (token, password) =>
+    resetPassword: (email, employeeId, password) =>
       request('/auth/reset-password', {
         method: 'POST',
-        body: JSON.stringify({ token, password }),
+        body: JSON.stringify({ email, employeeId, password }),
       }),
     login: (email, password) =>
       request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),

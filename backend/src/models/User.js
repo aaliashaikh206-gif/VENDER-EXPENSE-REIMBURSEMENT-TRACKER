@@ -25,16 +25,6 @@ const userSchema = new mongoose.Schema(
     },
     isActive: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null },
-    passwordResetTokenHash: {
-      type: String,
-      default: null,
-      select: false,
-    },
-    passwordResetExpires: {
-      type: Date,
-      default: null,
-      select: false,
-    },
   },
   { timestamps: true }
 );

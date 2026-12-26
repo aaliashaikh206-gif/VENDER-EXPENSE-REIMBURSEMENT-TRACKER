@@ -1,6 +1,5 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
-import crypto from 'node:crypto';
 import { Company, Department, User, UserSettings } from '../models/index.js';
 import { protect, signToken } from '../middleware/auth.js';
 import { ActivityLog } from '../models/index.js';
@@ -35,8 +34,8 @@ router.post('/register', async (req, res, next) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       return res.status(400).json({ error: 'Invalid email format' });
     }
-    if (String(password).length < 8) {
-      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    if (String(password).length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters' });
     }
 
     const existing = await User.findOne({ email: normalizedEmail });
@@ -66,7 +65,7 @@ router.post('/register', async (req, res, next) => {
       passwordHash,
       title: title || 'Team Member',
       phone: phone || '',
-      role: 'Employee',
+      role: role === 'Manager' ? 'Manager' : 'Employee',
     });
 
     await UserSettings.create({ user: user._id });
@@ -91,7 +90,7 @@ router.post('/register', async (req, res, next) => {
   }
 });
 
-router.post('/login', async (req, res, next) => {
+router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -115,94 +114,43 @@ router.post('/login', async (req, res, next) => {
       token,
       user: serializeUser(user, user.department?.name || 'Finance'),
     });
-  } catch (err) {
-    next(err);
-  }
-});
 
-router.post('/forgot-password', async (req, res, next) => {
-  try {
-    const email = String(req.body?.email || '').toLowerCase().trim();
-    if (!email) {
-      return res.status(400).json({ error: 'Email is required' });
-    }
+    router.post('/reset-password', async (req, res, next) => {
+      try {
+        const email = String(req.body?.email || '').toLowerCase().trim();
+        const employeeId = String(req.body?.employeeId || '').trim();
+        const password = String(req.body?.password || '');
 
-    const user = await User.findOne({ email }).select('+passwordResetTokenHash +passwordResetExpires');
-    const genericMessage = 'If an account exists for this email, a password reset link has been sent.';
-    if (!user) {
-      return res.json({ ok: true, message: genericMessage });
-    }
-    if (user.isActive === false) {
-      return res.json({ ok: true, message: genericMessage });
-    }
+        if (!email || !employeeId || !password) {
+          return res.status(400).json({ error: 'Email, employee ID, and new password are required' });
+        }
+        if (password.length < 6) {
+          return res.status(400).json({ error: 'Password must be at least 6 characters' });
+        }
 
-    const rawToken = crypto.randomBytes(32).toString('hex');
-    user.passwordResetTokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
-    user.passwordResetExpires = new Date(Date.now() + 30 * 60 * 1000);
-    await user.save();
+        const user = await User.findOne({ email, employeeId }).select('+passwordHash');
+        if (!user) {
+          return res.status(404).json({ error: 'Email and employee ID do not match an account' });
+        }
 
-    if (process.env.RESEND_API_KEY) {
-      const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/$/, '');
-      const resetUrl = `${clientUrl}/reset-password/${rawToken}`;
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: process.env.EMAIL_FROM || 'FinLedger <no-reply@example.com>',
-          to: [email],
-          subject: 'Reset your FinLedger password',
-          html: `<p>You requested a FinLedger password reset.</p><p><a href="${resetUrl}">Reset your password</a></p><p>This link expires in 30 minutes.</p>`,
-        }),
-      });
-    }
+        user.passwordHash = await bcrypt.hash(password, 10);
+        await user.save();
+        await ActivityLog.create({
+          company: user.company,
+          actor: user._id,
+          actorName: user.name,
+          action: 'PASSWORD_RESET',
+          entityType: 'User',
+          entityId: user._id.toString(),
+        });
 
-    res.json({ ok: true, message: genericMessage });
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.post('/reset-password', async (req, res, next) => {
-  try {
-    const token = String(req.body?.token || '').trim();
-    const password = String(req.body?.password || '');
-    if (!token || !password) {
-      return res.status(400).json({ error: 'Reset token and new password are required' });
-    }
-    if (password.length < 8) {
-      return res.status(400).json({ error: 'Password must be at least 8 characters' });
-    }
-
-    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
-    const user = await User.findOne({
-      passwordResetTokenHash: tokenHash,
-      passwordResetExpires: { $gt: new Date() },
-      isActive: true,
-    }).select('+passwordResetTokenHash +passwordResetExpires');
-    if (!user) {
-      return res.status(400).json({ error: 'Reset link is invalid or has expired' });
-    }
-
-    user.passwordHash = await bcrypt.hash(password, 10);
-    user.passwordResetTokenHash = null;
-    user.passwordResetExpires = null;
-    await user.save();
-
-    await ActivityLog.create({
-      company: user.company,
-      actor: user._id,
-      actorName: user.name,
-      action: 'PASSWORD_RESET',
-      entityType: 'User',
-      entityId: user._id.toString(),
+        res.json({ ok: true, message: 'Password reset successfully. You can now sign in.' });
+      } catch (err) {
+        next(err);
+      }
     });
-
-    res.json({ ok: true, message: 'Password reset successfully. You can now sign in.' });
   } catch (err) {
-    next(err);
+    res.status(500).json({ error: err.message });
   }
 });
 
@@ -233,8 +181,23 @@ router.get('/me', protect, async (req, res) => {
   res.json({ user: serializeUser(populated, populated.department?.name || 'Finance') });
 });
 
-router.patch('/role', (_req, res) => {
-  return res.status(405).json({ error: 'Roles can only be changed by an authorized administrator' });
+// Switch demo role (Employee <-> Manager) and re-issue JWT
+router.patch('/role', protect, async (req, res) => {
+  const { role } = req.body;
+  if (role !== 'Employee' && role !== 'Manager') {
+    return res.status(400).json({ error: 'Invalid role' });
+  }
+  if (!['Manager', 'Admin', 'Super Admin'].includes(req.user.role)) {
+    return res.status(403).json({ error: 'Role switching is restricted' });
+  }
+  req.user.role = role;
+  await req.user.save();
+  const populated = await req.user.populate('department', 'name');
+  const token = signToken(req.user);
+  res.json({
+    token,
+    user: serializeUser(populated, populated.department?.name || 'Finance'),
+  });
 });
 
 export default router;
