@@ -15,13 +15,13 @@ import { formatINR } from '../utils/formatters';
 
 function MetricCard({ icon: Icon, label, value, change, tone }) {
   const tones = {
-    gold: 'border-[#C9A96E]/20 bg-[#C9A96E]/10 text-[#C9A96E]',
+    gold: 'border-cyan-400/20 bg-cyan-400/10 text-cyan-300',
     emerald: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
     blue: 'border-blue-400/20 bg-blue-400/10 text-blue-300',
     violet: 'border-violet-400/20 bg-violet-400/10 text-violet-300',
   };
   return (
-    <div className="group rounded-2xl border border-white/[0.07] bg-[#172235] p-5 transition hover:-translate-y-0.5 hover:border-white/[0.12]">
+    <div className="group rounded-2xl border border-white/[0.07] bg-[#151F32] p-5 transition hover:-translate-y-0.5 hover:border-indigo-400/20">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
@@ -41,7 +41,7 @@ function MetricCard({ icon: Icon, label, value, change, tone }) {
   );
 }
 
-const panelClass = 'overflow-hidden rounded-2xl border border-white/[0.07] bg-[#172235]';
+const panelClass = 'overflow-hidden rounded-2xl border border-white/[0.07] bg-[#151F32]';
 
 export function Admin() {
   const location = useLocation();
@@ -102,7 +102,7 @@ export function Admin() {
     <div>
       <header className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C9A96E]">
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-indigo-300">
             <ShieldCheck className="h-4 w-4" />
             Secure workspace
           </div>
@@ -142,7 +142,7 @@ export function Admin() {
                 <div className="flex gap-2">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                    <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search directory" className="h-10 w-44 rounded-xl border border-white/[0.08] bg-[#111827] pl-9 pr-3 text-xs text-white outline-none placeholder:text-slate-600 focus:border-[#C9A96E]/50" />
+                    <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search directory" className="h-10 w-44 rounded-xl border border-white/[0.08] bg-[#111827] pl-9 pr-3 text-xs text-white outline-none placeholder:text-slate-600 focus:border-indigo-400/50" />
                   </div>
                   <select value={status} onChange={(event) => setStatus(event.target.value)} className="h-10 rounded-xl border border-white/[0.08] bg-[#111827] px-3 text-xs text-slate-300 outline-none">
                     <option value="">All status</option>
@@ -168,7 +168,7 @@ export function Admin() {
                         </td>
                         <td className="px-5 py-4"><span className={`rounded-full border px-2 py-1 text-[10px] font-bold ${user.isActive ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300' : 'border-red-400/20 bg-red-400/10 text-red-300'}`}>{user.isActive ? 'ACTIVE' : 'INACTIVE'}</span></td>
                         <td className="px-5 py-4 text-right">
-                          <button type="button" onClick={() => updateUser(user.id, { isActive: !user.isActive })} className="rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-[#C9A96E]/40 hover:text-[#C9A96E]">
+                          <button type="button" onClick={() => updateUser(user.id, { isActive: !user.isActive })} className="rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-indigo-400/40 hover:text-indigo-300">
                             {user.isActive ? 'Deactivate' : 'Activate'}
                           </button>
                         </td>
@@ -206,7 +206,10 @@ export function Admin() {
 
           {(section === 'overview' || section === 'activity') && (
             <section className={`${panelClass} p-5`}>
-              <div className="mb-5 flex items-center gap-2"><Activity className="h-4 w-4 text-[#C9A96E]" /><h2 className="font-bold text-white">Activity trail</h2></div>
+              <div className="mb-5 flex items-center gap-2">
+                <Activity className="h-4 w-4 text-indigo-300" />
+                <h2 className="font-bold text-white">Activity trail</h2>
+              </div>
               <div className="grid gap-3 lg:grid-cols-2">
                 {activity.map((log) => (
                   <div key={log._id} className="rounded-xl border border-white/[0.06] bg-black/[0.08] p-4">

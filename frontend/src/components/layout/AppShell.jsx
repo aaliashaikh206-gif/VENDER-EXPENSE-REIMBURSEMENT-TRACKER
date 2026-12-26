@@ -24,7 +24,7 @@ export function AppShell({ children }) {
   const [confirmDelete, setConfirmDelete] = useState(null);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 flex">
+    <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#0B1120] flex">
       <Sidebar isMobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">

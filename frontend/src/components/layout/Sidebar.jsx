@@ -49,8 +49,8 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
   const isNavy = settings.sidebarStyle !== 'slate';
   const sidebarBg = isNavy
-    ? 'bg-navy-950 border-navy-900/80'
-    : 'bg-slate-900 border-slate-800';
+    ? 'bg-[#111827] border-slate-800'
+    : 'bg-[#0F172A] border-slate-800';
 
   const handleNav = (id) => {
     navigateTo(id);
@@ -80,7 +80,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
             onClick={() => handleNav('dashboard')}
             className="flex items-center gap-3 text-left group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center shadow-lg shadow-royal-600/30 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-600/20 group-hover:scale-105 transition-transform">
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
@@ -118,7 +118,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
                 onClick={() => handleNav(item.id)}
                 className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? 'bg-royal-600 text-white shadow-md shadow-royal-600/30'
+                    ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-950/30'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >

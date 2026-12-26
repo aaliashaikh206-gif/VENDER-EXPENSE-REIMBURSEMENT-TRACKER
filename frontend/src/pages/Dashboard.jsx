@@ -149,7 +149,7 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 text-white p-6 sm:p-7 shadow-card relative overflow-hidden">
+      <div className="rounded-3xl bg-gradient-to-br from-[#172554] via-[#1E293B] to-[#4338CA] text-white p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(67,56,202,0.45)] relative overflow-hidden">
         <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
         <div className="absolute right-12 -bottom-16 w-48 h-48 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
 

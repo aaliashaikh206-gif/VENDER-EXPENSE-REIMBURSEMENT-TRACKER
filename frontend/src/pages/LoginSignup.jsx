@@ -85,16 +85,16 @@ export function LoginSignup({ initialMode = 'login' }) {
   };
 
   return (
-    <div className="min-h-screen bg-surface dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#0B1120] flex items-center justify-center p-4 sm:p-6 lg:p-10">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-card-hover">
         {/* Left Brand Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#111827] via-[#172554] to-[#4338CA] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
           <div className="absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
 
           <div className="relative">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center shadow-lg shadow-royal-600/30">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-950/30">
                 <ShieldCheck className="w-6 h-6 text-white" />
               </div>
               <div>

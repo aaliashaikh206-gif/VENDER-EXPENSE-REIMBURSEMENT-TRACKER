@@ -72,7 +72,7 @@ export function TopBar({ onOpenMobile }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-[72px] bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-30 h-[72px] bg-white/90 dark:bg-[#111827]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       {/* Left: mobile menu + page title / search */}
       <div className="flex items-center gap-3 min-w-0 flex-1">
         <button
