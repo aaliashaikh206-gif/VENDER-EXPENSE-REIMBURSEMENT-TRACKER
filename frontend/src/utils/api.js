@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 const TOKEN_KEY = 'vert_jwt_token';
 
 export function getAuthToken() {
@@ -14,6 +14,13 @@ export function setAuthToken(token) {
 }
 
 async function request(path, options = {}) {
+  if (!API_BASE) {
+    if (import.meta.env.DEV) {
+      throw new Error('Backend unavailable. Set VITE_API_URL to your backend API URL.');
+    }
+    throw new Error('Backend service is not configured. Please contact the administrator.');
+  }
+
   const token = getAuthToken();
   const headers = {
     'Content-Type': 'application/json',

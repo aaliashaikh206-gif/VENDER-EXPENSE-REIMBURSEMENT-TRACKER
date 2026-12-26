@@ -267,7 +267,7 @@ export function LoginSignup({ initialMode = 'login' }) {
           </div>
 
           {error && (
-            <div className="mb-5 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 text-sm text-red-700 dark:text-red-300">
+            <div role="alert" className="mb-5 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 text-sm text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
