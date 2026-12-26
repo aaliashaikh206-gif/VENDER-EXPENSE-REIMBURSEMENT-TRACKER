@@ -2,8 +2,12 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import { Company, Department, User, UserSettings } from '../models/index.js';
 import { protect, signToken } from '../middleware/auth.js';
+import { ActivityLog } from '../models/index.js';
+import { createRateLimiter } from '../middleware/rateLimit.js';
 
 const router = express.Router();
+const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, limit: 30, message: 'Too many authentication requests' });
+router.use(authLimiter);
 
 function serializeUser(user, deptName = 'Finance') {
   return {
@@ -16,6 +20,7 @@ function serializeUser(user, deptName = 'Finance') {
     role: user.role,
     department: deptName,
     companyId: user.company,
+    isActive: user.isActive !== false,
   };
 }
 
@@ -64,8 +69,18 @@ router.post('/register', async (req, res, next) => {
     });
 
     await UserSettings.create({ user: user._id });
+    await ActivityLog.create({
+      company: company._id,
+      actor: user._id,
+      actorName: user.name,
+      action: 'USER_REGISTERED',
+      entityType: 'User',
+      entityId: user._id.toString(),
+    });
 
     const token = signToken(user);
+    user.lastLoginAt = new Date();
+    await user.save();
     res.status(201).json({
       token,
       user: serializeUser(user, dept?.name || 'Finance'),
@@ -88,8 +103,13 @@ router.post('/login', async (req, res) => {
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
+    if (user.isActive === false) {
+      return res.status(403).json({ error: 'Account is inactive' });
+    }
 
     const token = signToken(user);
+    user.lastLoginAt = new Date();
+    await user.save();
     res.json({
       token,
       user: serializeUser(user, user.department?.name || 'Finance'),
@@ -110,6 +130,8 @@ router.post('/demo-login', async (_req, res) => {
       return res.status(404).json({ error: 'Demo user not seeded' });
     }
     const token = signToken(user);
+    user.lastLoginAt = new Date();
+    await user.save();
     res.json({
       token,
       user: serializeUser(user, user.department?.name || 'Finance'),
@@ -129,6 +151,9 @@ router.patch('/role', protect, async (req, res) => {
   const { role } = req.body;
   if (role !== 'Employee' && role !== 'Manager') {
     return res.status(400).json({ error: 'Invalid role' });
+  }
+  if (!['Manager', 'Admin', 'Super Admin'].includes(req.user.role)) {
+    return res.status(403).json({ error: 'Role switching is restricted' });
   }
   req.user.role = role;
   await req.user.save();

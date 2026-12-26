@@ -26,6 +26,9 @@ export async function protect(req, res, next) {
     if (!user) {
       return res.status(401).json({ error: 'User not found' });
     }
+    if (user.isActive === false) {
+      return res.status(403).json({ error: 'Account is inactive' });
+    }
 
     req.user = user;
     next();
@@ -37,6 +40,13 @@ export async function protect(req, res, next) {
 export function requireManager(req, res, next) {
   if (req.user?.role !== 'Manager') {
     return res.status(403).json({ error: 'Manager role required for this action' });
+  }
+  next();
+}
+
+export function requireAdmin(req, res, next) {
+  if (!['Admin', 'Super Admin'].includes(req.user?.role)) {
+    return res.status(403).json({ error: 'Administrator role required for this action' });
   }
   next();
 }

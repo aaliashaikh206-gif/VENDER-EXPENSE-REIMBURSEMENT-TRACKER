@@ -8,6 +8,7 @@ import expenseRoutes from './routes/expenses.js';
 import companyRoutes from './routes/company.js';
 import settingsRoutes from './routes/settings.js';
 import notificationRoutes from './routes/notifications.js';
+import adminRoutes from './routes/admin.js';
 import { protect, requireManager } from './middleware/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { seedDatabase } from './seed.js';
@@ -32,6 +33,7 @@ app.use('/api/expenses', expenseRoutes);
 app.use('/api/company', companyRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.post('/api/seed/reset', protect, requireManager, async (_req, res, next) => {
   try {

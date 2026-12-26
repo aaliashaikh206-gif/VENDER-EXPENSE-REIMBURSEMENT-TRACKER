@@ -30,6 +30,7 @@ export const PAGE_ROUTES = {
   reports: '/reports',
   departments: '/departments',
   settings: '/settings',
+  admin: '/admin',
   login: '/login',
   signup: '/signup',
 };
@@ -88,7 +89,7 @@ export function ExpenseProvider({ children }) {
   }));
   const [role, setRole] = useState(() => {
     const saved = loadFromStorage(STORAGE_KEYS.role, ROLES.MANAGER);
-    return saved === ROLES.EMPLOYEE || saved === ROLES.MANAGER ? saved : ROLES.MANAGER;
+    return Object.values(ROLES).includes(saved) ? saved : ROLES.MANAGER;
   });
   const [notifications, setNotifications] = useState(() =>
     loadFromStorage(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
@@ -139,7 +140,15 @@ export function ExpenseProvider({ children }) {
         employeeId: userObj.employeeId || '',
         phone: userObj.phone || '',
       });
-      setRole(userObj.role === ROLES.EMPLOYEE ? ROLES.EMPLOYEE : ROLES.MANAGER);
+      setRole(
+        userObj.role === ROLES.EMPLOYEE
+          ? ROLES.EMPLOYEE
+          : userObj.role === ROLES.ADMIN
+            ? ROLES.ADMIN
+            : userObj.role === ROLES.SUPER_ADMIN
+              ? ROLES.SUPER_ADMIN
+              : ROLES.MANAGER
+      );
       if (Array.isArray(expRes?.expenses)) setExpenses(expRes.expenses);
       if (compRes?.company) setCompany(compRes.company);
       if (setRes?.settings) {

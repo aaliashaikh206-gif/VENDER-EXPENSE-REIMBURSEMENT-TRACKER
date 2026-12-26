@@ -1,5 +1,5 @@
 import express from 'express';
-import { Expense, Notification, User } from '../models/index.js';
+import { ActivityLog, Expense, Notification, User } from '../models/index.js';
 import { protect, requireManager } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -177,6 +177,15 @@ router.patch('/:expenseCode/approve', protect, requireManager, async (req, res, 
     exp.reviewedByName = req.user.name;
     exp.reviewedAt = new Date();
     await exp.save();
+    await ActivityLog.create({
+      company: req.user.company,
+      actor: req.user._id,
+      actorName: req.user.name,
+      action: 'EXPENSE_APPROVED',
+      entityType: 'Expense',
+      entityId: exp.expenseCode,
+      metadata: { amount: exp.amount, vendor: exp.vendor },
+    });
 
     await Notification.create({
       user: exp.submittedBy,
@@ -219,6 +228,15 @@ router.patch('/:expenseCode/reject', protect, requireManager, async (req, res, n
     exp.reviewedByName = req.user.name;
     exp.reviewedAt = new Date();
     await exp.save();
+    await ActivityLog.create({
+      company: req.user.company,
+      actor: req.user._id,
+      actorName: req.user.name,
+      action: 'EXPENSE_REJECTED',
+      entityType: 'Expense',
+      entityId: exp.expenseCode,
+      metadata: { amount: exp.amount, vendor: exp.vendor, reason },
+    });
 
     await Notification.create({
       user: exp.submittedBy,

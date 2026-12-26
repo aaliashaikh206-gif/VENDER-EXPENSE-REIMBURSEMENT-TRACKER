@@ -9,6 +9,7 @@ import {
   Notification,
   User,
   UserSettings,
+  ActivityLog,
 } from './models/index.js';
 import {
   DEFAULT_COMPANY,
@@ -21,6 +22,7 @@ import { DEPARTMENT_META } from '../../frontend/src/data/constants.js';
 
 export async function seedDatabase() {
   await Promise.all([
+    ActivityLog.deleteMany({}),
     Notification.deleteMany({}),
     Expense.deleteMany({}),
     UserSettings.deleteMany({}),

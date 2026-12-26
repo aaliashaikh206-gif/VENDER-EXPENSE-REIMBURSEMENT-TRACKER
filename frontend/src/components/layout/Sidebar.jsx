@@ -36,7 +36,15 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
     useExpenses();
 
   const isManager = role === ROLES.MANAGER;
-  const navItems = isManager ? MANAGER_NAV_ITEMS : EMPLOYEE_NAV_ITEMS;
+  const isAdmin = role === ROLES.ADMIN || role === ROLES.SUPER_ADMIN;
+  const navItems = isAdmin
+    ? [
+        ...MANAGER_NAV_ITEMS,
+        { id: 'admin', label: 'Admin Center', icon: ShieldCheck },
+      ]
+    : isManager
+      ? MANAGER_NAV_ITEMS
+      : EMPLOYEE_NAV_ITEMS;
   const displayStats = isManager ? stats : visibleStats;
 
   const isNavy = settings.sidebarStyle !== 'slate';

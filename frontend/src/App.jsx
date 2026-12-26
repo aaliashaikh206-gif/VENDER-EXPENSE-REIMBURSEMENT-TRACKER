@@ -11,6 +11,7 @@ import { ReportsAnalytics } from './pages/ReportsAnalytics';
 import { Departments } from './pages/Departments';
 import { Settings } from './pages/Settings';
 import { LoginSignup } from './pages/LoginSignup';
+import { Admin } from './pages/Admin';
 
 function ProtectedShell({ children }) {
   const { isAuthenticated } = useExpenses();
@@ -23,6 +24,14 @@ function ProtectedShell({ children }) {
 function ManagerOnly({ children }) {
   const { role } = useExpenses();
   if (role !== ROLES.MANAGER) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  return children;
+}
+
+function AdminOnly({ children }) {
+  const { role } = useExpenses();
+  if (role !== ROLES.ADMIN && role !== ROLES.SUPER_ADMIN) {
     return <Navigate to="/dashboard" replace />;
   }
   return children;
@@ -114,6 +123,16 @@ export default function App() {
           element={
             <ProtectedShell>
               <Settings />
+            </ProtectedShell>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedShell>
+              <AdminOnly>
+                <Admin />
+              </AdminOnly>
             </ProtectedShell>
           }
         />

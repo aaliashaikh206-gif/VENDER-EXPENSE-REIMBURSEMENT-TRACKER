@@ -25,6 +25,7 @@ import expenseRoutes from '../src/routes/expenses.js';
 import companyRoutes from '../src/routes/company.js';
 import settingsRoutes from '../src/routes/settings.js';
 import notificationRoutes from '../src/routes/notifications.js';
+import adminRoutes from '../src/routes/admin.js';
 import { seedDatabase } from '../src/seed.js';
 
 let server;
@@ -57,6 +58,7 @@ before(async () => {
   app.use('/api/company', companyRoutes);
   app.use('/api/settings', settingsRoutes);
   app.use('/api/notifications', notificationRoutes);
+  app.use('/api/admin', adminRoutes);
   app.post('/api/seed/reset', protect, requireManager, async (_req, res, next) => {
     try {
       const summary = await seedDatabase();

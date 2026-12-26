@@ -77,4 +77,25 @@ export const api = {
   seed: {
     reset: () => request('/seed/reset', { method: 'POST' }),
   },
+  admin: {
+    overview: () => request('/admin/overview'),
+    users: (params = {}) => {
+      const query = new URLSearchParams(
+        Object.entries(params).filter(([, value]) => value !== '' && value !== undefined)
+      ).toString();
+      return request(`/admin/users${query ? `?${query}` : ''}`);
+    },
+    updateUser: (id, payload) =>
+      request(`/admin/users/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      }),
+    expenses: (params = {}) => {
+      const query = new URLSearchParams(
+        Object.entries(params).filter(([, value]) => value !== '' && value !== undefined)
+      ).toString();
+      return request(`/admin/expenses${query ? `?${query}` : ''}`);
+    },
+    activity: () => request('/admin/activity'),
+  },
 };

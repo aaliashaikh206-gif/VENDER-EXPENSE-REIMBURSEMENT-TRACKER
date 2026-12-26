@@ -20,9 +20,11 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, default: '' },
     role: {
       type: String,
-      enum: ['Employee', 'Manager'],
+      enum: ['Employee', 'Manager', 'Admin', 'Super Admin'],
       default: 'Employee',
     },
+    isActive: { type: Boolean, default: true },
+    lastLoginAt: { type: Date, default: null },
   },
   { timestamps: true }
 );
