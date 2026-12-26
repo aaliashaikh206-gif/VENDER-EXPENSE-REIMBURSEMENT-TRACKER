@@ -9,10 +9,10 @@ export function StatCard({
 }) {
   const tones = {
     navy: {
-      iconBg: 'bg-navy-950/10 text-navy-950 dark:bg-indigo-950/70 dark:text-indigo-200',
-      ring: 'hover:border-navy-800/30',
-      badge: 'bg-navy-50 text-navy-950 dark:bg-indigo-950/60 dark:text-indigo-200',
-      bar: 'from-navy-950 to-royal-600',
+      iconBg: 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-200',
+      ring: 'hover:border-royal-600/40',
+      badge: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200',
+      bar: 'from-[#F5B700] to-[#C87600]',
     },
     blue: {
       iconBg: 'bg-royal-50 text-royal-600 dark:bg-blue-950/60 dark:text-blue-300',

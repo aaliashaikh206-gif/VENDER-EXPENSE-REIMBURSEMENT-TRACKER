@@ -259,7 +259,7 @@ export function Departments() {
               <Tooltip content={<DeptTooltip />} />
               <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
               <Bar dataKey="budget" name="Budget Allocation" fill="#94A3B8" radius={[6, 6, 0, 0]} maxBarSize={36} />
-              <Bar dataKey="totalSpend" name="Actual Spend" fill="#881337" radius={[6, 6, 0, 0]} maxBarSize={36} />
+              <Bar dataKey="totalSpend" name="Actual Spend" fill="#B45309" radius={[6, 6, 0, 0]} maxBarSize={36} />
               <Bar dataKey="approvedSpend" name="Approved" fill="#16A34A" radius={[6, 6, 0, 0]} maxBarSize={36} />
             </BarChart>
           </ResponsiveContainer>

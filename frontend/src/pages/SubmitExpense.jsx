@@ -413,11 +413,11 @@ export function SubmitExpense() {
                 }}
                 className={`rounded-2xl border-2 border-dashed p-7 text-center cursor-pointer transition-all ${
                   isDragging
-                    ? 'border-royal-600 bg-blue-50/70 dark:bg-blue-950/30'
-                    : 'border-slate-300 dark:border-slate-700 hover:border-royal-500 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    ? 'border-royal-600 bg-amber-50/70 dark:bg-amber-950/30'
+                    : 'border-slate-300 dark:border-slate-700 hover:border-royal-500 hover:bg-amber-50/40 dark:hover:bg-slate-800/40'
                 }`}
               >
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-royal-50 dark:bg-blue-950/60 text-royal-600 dark:text-blue-400 flex items-center justify-center mb-3">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-royal-600 dark:text-amber-300 flex items-center justify-center mb-3">
                   <UploadCloud className="w-6 h-6" />
                 </div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -435,7 +435,7 @@ export function SubmitExpense() {
                       className={`p-2.5 rounded-xl shrink-0 ${
                         receipt.type === 'application/pdf'
                           ? 'bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-300'
-                          : 'bg-blue-50 text-royal-600 dark:bg-blue-950/60 dark:text-blue-300'
+                          : 'bg-amber-50 text-royal-600 dark:bg-amber-950/60 dark:text-amber-300'
                       }`}
                     >
                       {receipt.type === 'application/pdf' ? (
@@ -530,14 +530,14 @@ export function SubmitExpense() {
         {/* Live Summary Card */}
         <aside className="space-y-4">
           <div className="card overflow-hidden">
-            <div className="bg-gradient-to-br from-navy-950 to-royal-700 text-white p-5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+            <div className="bg-gradient-to-br from-[#F5B700] via-[#E39600] to-[#C87600] text-white p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-white/85">
                 Live Request Preview
               </p>
               <h4 className="mt-1.5 text-lg font-bold truncate">
                 {form.vendor.trim() || 'Vendor Name'}
               </h4>
-              <p className="text-xs text-blue-100/85 truncate">
+              <p className="text-xs text-white/90 truncate">
                 {form.title.trim() || 'Expense title will appear here'}
               </p>
               <p className="mt-4 text-3xl font-extrabold tracking-tight">

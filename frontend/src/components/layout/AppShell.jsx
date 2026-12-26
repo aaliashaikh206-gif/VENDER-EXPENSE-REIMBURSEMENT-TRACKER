@@ -36,7 +36,14 @@ export function AppShell({ children }) {
 
         <footer className="px-4 sm:px-6 lg:px-8 py-4 border-t border-[#E6E0D4] dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
           <span>Vendor Expense &amp; Reimbursement Tracker • Enterprise Finance Console</span>
-          <span>FinLedger Enterprise Workspace</span>
+          <span className="inline-flex items-center gap-2 font-medium text-slate-600 dark:text-slate-300">
+            <img
+              src="/Qwerty%20Nova.jpeg"
+              alt="Qwerty Nova"
+              className="w-4 h-4 rounded object-cover"
+            />
+            Qwerty Nova
+          </span>
         </footer>
       </div>
 

@@ -124,8 +124,8 @@ export function Settings() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
                   active
-                    ? 'bg-navy-950 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-[#F5B700] via-[#E39600] to-[#C87600] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-amber-50/70 dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -141,7 +141,7 @@ export function Settings() {
           {activeTab === 'profile' && (
             <form onSubmit={handleSaveProfile} className="space-y-6">
               <div className="flex flex-wrap items-center gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-950 to-royal-600 text-white text-xl font-bold flex items-center justify-center shadow-md">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F5B700] to-[#C87600] text-white text-xl font-bold flex items-center justify-center shadow-md">
                   {getInitials(profileForm.name)}
                 </div>
                 <div>
@@ -465,7 +465,7 @@ export function Settings() {
                 <p className="label-text">Sidebar Palette</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                   {[
-                    { id: 'navy', label: 'Deep Navy (#172554)', swatch: 'bg-navy-950' },
+                    { id: 'navy', label: 'Golden Amber (Logo)', swatch: 'bg-gradient-to-br from-[#F5B700] to-[#C87600]' },
                     { id: 'slate', label: 'Charcoal Slate (#0F172A)', swatch: 'bg-slate-900' },
                   ].map((s) => {
                     const active = (settings.sidebarStyle || 'navy') === s.id;
@@ -504,7 +504,7 @@ export function Settings() {
                         onClick={() => updateSettings({ tableDensity: density })}
                         className={`px-4 py-2 rounded-xl text-sm font-semibold capitalize border transition-all ${
                           active
-                            ? 'bg-navy-950 text-white border-navy-950'
+                            ? 'bg-gradient-to-r from-[#F5B700] to-[#C87600] text-white border-[#C87600]'
                             : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -540,7 +540,7 @@ export function Settings() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="p-2.5 rounded-xl bg-blue-100 text-royal-700 dark:bg-blue-900/60 dark:text-blue-300">
+                    <div className="p-2.5 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
                       <UserCircle2 className="w-6 h-6" />
                     </div>
                     {role === ROLES.EMPLOYEE && (
@@ -563,16 +563,16 @@ export function Settings() {
                   onClick={() => switchRole(ROLES.MANAGER)}
                   className={`text-left p-5 rounded-2xl border-2 transition-all ${
                     role === ROLES.MANAGER
-                      ? 'border-navy-950 dark:border-royal-500 bg-indigo-50/70 dark:bg-indigo-950/30'
+                      ? 'border-royal-600 dark:border-royal-500 bg-amber-50/70 dark:bg-amber-950/30'
                       : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="p-2.5 rounded-xl bg-navy-950 text-white">
+                    <div className="p-2.5 rounded-xl bg-gradient-to-br from-[#F5B700] to-[#C87600] text-white">
                       <Briefcase className="w-6 h-6" />
                     </div>
                     {role === ROLES.MANAGER && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-navy-950 dark:bg-royal-600 text-white text-[11px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-royal-600 text-white text-[11px] font-bold">
                         Active
                       </span>
                     )}

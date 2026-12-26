@@ -227,7 +227,7 @@ export function TopBar({ onOpenMobile }) {
           className="flex items-center gap-2.5 pl-1.5 pr-2 sm:pr-3 py-1.5 rounded-xl border border-[#E6E0D4] dark:border-slate-700 bg-[#F7F4EC] dark:bg-slate-800/70 hover:bg-[#EFE9DC] dark:hover:bg-slate-800 transition-colors text-left"
           title="Open profile & settings"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-950 to-royal-600 text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5B700] to-[#C87600] text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">
             {getInitials(profile.name)}
           </div>
           <div className="hidden xl:block leading-tight max-w-[140px]">

@@ -139,7 +139,7 @@ export function ApprovalQueue() {
         </div>
 
         <div className="card p-4 flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-rose-50 text-royal-600 dark:bg-rose-950/60 dark:text-rose-300">
+          <div className="p-3 rounded-xl bg-amber-50 text-royal-600 dark:bg-amber-950/60 dark:text-amber-300">
             <FileText className="w-5 h-5" />
           </div>
           <div>
@@ -153,7 +153,7 @@ export function ApprovalQueue() {
         </div>
 
         <div className="card p-4 flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-indigo-50 text-navy-950 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <div className="p-3 rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
@@ -237,7 +237,7 @@ export function ApprovalQueue() {
                 {/* Card Header */}
                 <div className="p-5 pb-4 flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-950 to-royal-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F5B700] to-[#C87600] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
                       {getInitials(exp.employee)}
                     </div>
                     <div className="min-w-0">

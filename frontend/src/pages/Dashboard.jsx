@@ -149,22 +149,22 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 text-white p-6 sm:p-7 shadow-card relative overflow-hidden">
-        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
-        <div className="absolute right-12 -bottom-16 w-48 h-48 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
+      <div className="rounded-2xl bg-gradient-to-r from-[#F5B700] via-[#E39600] to-[#C87600] text-white p-6 sm:p-7 shadow-card relative overflow-hidden">
+        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none" />
+        <div className="absolute right-12 -bottom-16 w-48 h-48 rounded-full bg-amber-200/20 blur-2xl pointer-events-none" />
 
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-100 text-[11px] font-semibold mb-2.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-semibold mb-2.5">
               <TrendingUp className="w-3.5 h-3.5" />
               {role} Console • Approval Rate {approvalRate}%
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               {profile?.name?.trim()
                 ? `Welcome back, ${profile.name.trim().split(' ')[0]}`
                 : 'Welcome to FinLedger'}
             </h2>
-            <p className="mt-1.5 text-sm text-slate-200/90 max-w-xl">
+            <p className="mt-1.5 text-sm text-white/90 max-w-xl">
               Track vendor payouts, monitor department spend, and process reimbursement approvals
               in real time.
             </p>
@@ -174,7 +174,7 @@ export function Dashboard() {
             <button
               type="button"
               onClick={() => navigateTo('submit')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-navy-950 hover:bg-[#FAF7F2] font-semibold text-sm shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#9A5B00] hover:bg-[#FAF7F2] font-semibold text-sm shadow-sm transition-all"
             >
               <FilePlus2 className="w-4 h-4" />
               Submit Expense
@@ -183,7 +183,7 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => navigateTo('approvals')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition-all"
               >
                 <ClipboardCheck className="w-4 h-4" />
                 Review Queue ({stats.pendingCount})
@@ -448,7 +448,7 @@ export function Dashboard() {
                   <tr
                     key={exp.id}
                     onClick={() => setSelectedExpenseId(exp.id)}
-                    className="hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                    className="hover:bg-amber-50/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
                   >
                     <td className="px-5 py-3.5">
                       <p className="font-semibold text-slate-900 dark:text-white leading-tight truncate max-w-[180px]">
@@ -463,7 +463,7 @@ export function Dashboard() {
                     </td>
                     <td className="px-4 py-3.5 hidden md:table-cell">
                       <div className="flex items-center gap-2">
-                        <span className="w-7 h-7 rounded-full bg-navy-950/10 text-navy-950 dark:bg-slate-700 dark:text-slate-200 text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-900 dark:bg-slate-700 dark:text-slate-200 text-[10px] font-bold flex items-center justify-center shrink-0">
                           {getInitials(exp.employee)}
                         </span>
                         <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate max-w-[110px]">

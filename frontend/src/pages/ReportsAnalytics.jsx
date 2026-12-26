@@ -480,7 +480,7 @@ export function ReportsAnalytics() {
                   <tr
                     key={exp.id}
                     onClick={() => setSelectedExpenseId(exp.id)}
-                    className="hover:bg-blue-50/40 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                    className="hover:bg-amber-50/50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
                   >
                     <td className="px-5 py-3 font-mono font-bold text-navy-950 dark:text-blue-300 whitespace-nowrap">
                       {exp.id}

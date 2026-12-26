@@ -348,7 +348,7 @@ export function AllExpenses() {
                     <tr
                       key={exp.id}
                       onClick={() => setSelectedExpenseId(exp.id)}
-                      className="hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                      className="hover:bg-amber-50/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
                     >
                       <td className={`px-5 ${rowPad} whitespace-nowrap`}>
                         <div className="flex items-center gap-1.5">
@@ -379,7 +379,7 @@ export function AllExpenses() {
                       </td>
                       <td className={`px-4 ${rowPad}`}>
                         <div className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-full bg-navy-950 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                          <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#F5B700] to-[#C87600] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
                             {getInitials(exp.employee)}
                           </span>
                           <span className="text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -495,7 +495,7 @@ export function AllExpenses() {
                           onClick={() => setPage(num)}
                           className={`min-w-[30px] h-7 rounded-lg text-xs font-semibold transition-colors ${
                             num === safePage
-                              ? 'bg-navy-950 text-white shadow-sm'
+                              ? 'bg-gradient-to-r from-[#F5B700] to-[#C87600] text-white shadow-sm'
                               : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
                           }`}
                         >

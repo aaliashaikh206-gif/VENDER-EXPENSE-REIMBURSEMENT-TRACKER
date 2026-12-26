@@ -25,9 +25,9 @@ export const ROLES = {
 };
 
 export const CATEGORY_COLORS = {
-  Travel: '#9F1239',
+  Travel: '#B45309',
   Food: '#D97706',
-  Software: '#4A0E1C',
+  Software: '#78350F',
   'Office Supplies': '#0D9488',
   Accommodation: '#7C3AED',
   Other: '#64748B',
@@ -43,9 +43,9 @@ export const CATEGORY_BADGE_STYLES = {
 };
 
 export const DEPARTMENT_COLORS = {
-  IT: '#881337',
+  IT: '#B45309',
   HR: '#0D9488',
-  Finance: '#4A0E1C',
+  Finance: '#78350F',
   Marketing: '#7C3AED',
   Operations: '#D97706',
 };
@@ -56,8 +56,8 @@ export const DEPARTMENT_META = {
     head: 'Vikram Deshmukh',
     costCenter: 'CC-1010',
     accent: 'from-royal-600 to-navy-950',
-    softBg: 'bg-rose-50 dark:bg-rose-950/40',
-    softText: 'text-rose-800 dark:text-rose-300',
+    softBg: 'bg-amber-50 dark:bg-amber-950/40',
+    softText: 'text-amber-800 dark:text-amber-300',
   },
   HR: {
     description: 'Recruitment agencies, employee onboarding, team offsites, and wellness programs.',

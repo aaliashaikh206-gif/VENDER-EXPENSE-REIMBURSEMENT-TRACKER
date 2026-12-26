@@ -57,8 +57,8 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
   const isNavy = settings.sidebarStyle !== 'slate';
   const sidebarBg = isNavy
-    ? 'bg-navy-950 border-navy-900/80'
-    : 'bg-slate-900 border-slate-800';
+    ? 'bg-gradient-to-b from-[#F5B700] via-[#E39600] to-[#C87600] border-[#B45309]/30 text-white'
+    : 'bg-slate-900 border-slate-800 text-slate-200';
 
   const handleNav = (id) => {
     navigateTo(id);
@@ -77,26 +77,28 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 ${sidebarBg} border-r text-slate-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 ${sidebarBg} border-r flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-[72px] px-5 flex items-center justify-between border-b border-white/10">
+        <div className={`h-[72px] px-5 flex items-center justify-between border-b ${isNavy ? 'border-white/20' : 'border-white/10'}`}>
           <button
             type="button"
             onClick={() => handleNav('dashboard')}
             className="flex items-center gap-3 text-left group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center shadow-lg shadow-royal-600/30 group-hover:scale-105 transition-transform">
-              <ShieldCheck className="w-5 h-5 text-white" />
-            </div>
+            <img
+              src="/Qwerty%20Nova.jpeg"
+              alt="Qwerty Nova"
+              className="w-10 h-10 rounded-xl object-cover shadow-md ring-1 ring-white/40 group-hover:scale-105 transition-transform shrink-0"
+            />
             <div className="min-w-0">
-              <p className="text-sm font-bold text-white leading-tight tracking-tight">
-                FinLedger
+              <p className="text-sm font-bold text-white leading-tight tracking-tight truncate">
+                Qwerty Nova
               </p>
-              <p className="text-[11px] text-slate-300/80 truncate">
-                Expense &amp; Reimburse
+              <p className={`text-[11px] truncate ${isNavy ? 'text-white/85' : 'text-slate-300/80'}`}>
+                FinLedger • Expense
               </p>
             </div>
           </button>
@@ -104,7 +106,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+            className={`lg:hidden p-1.5 rounded-lg ${isNavy ? 'text-white hover:bg-white/15' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -113,7 +115,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
         {/* Navigation Links */}
         <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1">
-          <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400/80">
+          <p className={`px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] ${isNavy ? 'text-white/75' : 'text-slate-400/80'}`}>
             {isAdmin ? 'Owner & Admin Menu' : isManager ? 'Manager Menu' : 'Employee Menu'}
           </p>
           {navItems.map((item) => {
@@ -126,14 +128,18 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
                 onClick={() => handleNav(item.id)}
                 className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? 'bg-royal-600 text-white shadow-md shadow-royal-600/30'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    ? isNavy
+                      ? 'bg-white text-[#9A5B00] font-semibold shadow-md'
+                      : 'bg-royal-600 text-white shadow-md'
+                    : isNavy
+                      ? 'text-white/95 hover:bg-white/15 hover:text-white'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
                   <Icon
                     className={`w-[18px] h-[18px] shrink-0 ${
-                      isActive ? 'text-white' : 'text-slate-300/80'
+                      isActive ? (isNavy ? 'text-[#B45309]' : 'text-white') : 'text-white/90'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
@@ -143,8 +149,8 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
                   <span
                     className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${
                       isActive
-                        ? 'bg-white text-royal-700'
-                        : 'bg-amber-500 text-slate-950'
+                        ? 'bg-[#FEF3C7] text-[#9A5B00]'
+                        : 'bg-white text-[#9A5B00]'
                     }`}
                   >
                     {stats.pendingCount}
@@ -153,44 +159,24 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
               </button>
             );
           })}
-          {isAdmin && (
-            <div className="pt-4 mt-4 border-t border-white/[0.08]">
-              <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Executive Control
-              </p>
-              <button
-                type="button"
-                onClick={() => handleNav('admin')}
-                className={`w-full flex items-center justify-between gap-2.5 px-3 py-3 rounded-xl text-sm font-semibold transition-all duration-150 ${
-                  activePage === 'admin'
-                    ? 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-lg shadow-indigo-950/30'
-                    : 'text-slate-200 bg-white/[0.04] border border-indigo-400/20 hover:border-indigo-400/40 hover:bg-indigo-400/[0.08]'
-                }`}
-              >
-                <span className="flex items-center gap-3">
-                  <ShieldCheck className="w-[18px] h-[18px]" />
-                  <span>Admin Dashboard</span>
-                </span>
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]" />
-              </button>
-            </div>
-          )}
         </nav>
 
         {/* Bottom Workspace Card + Sign Out */}
-        <div className="p-4 border-t border-white/10 space-y-2.5">
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+        <div className={`p-4 border-t space-y-2.5 ${isNavy ? 'border-white/20' : 'border-white/10'}`}>
+          <div className={`rounded-xl border p-3.5 ${isNavy ? 'bg-white/15 border-white/25 backdrop-blur-sm' : 'bg-white/5 border-white/10'}`}>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+              <span className={`text-[10px] font-bold uppercase tracking-wider ${isNavy ? 'text-white/80' : 'text-slate-300'}`}>
                 Active Role
               </span>
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                  isAdmin
-                    ? 'bg-indigo-400/15 text-indigo-200 border border-indigo-300/30'
-                    : isManager
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                      : 'bg-blue-500/20 text-blue-200 border border-blue-400/30'
+                  isNavy
+                    ? 'bg-white text-[#9A5B00]'
+                    : isAdmin
+                      ? 'bg-amber-900/15 text-amber-950 border border-amber-900/25'
+                      : isManager
+                        ? 'bg-emerald-600/15 text-emerald-800 border border-emerald-600/30'
+                        : 'bg-white/15 text-white border border-white/20'
                 }`}
               >
                 {isAdmin ? 'Administrator' : role}
@@ -199,7 +185,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
             <p className="mt-1.5 text-xs font-semibold text-white truncate">
               {company.name}
             </p>
-            <p className="text-[11px] text-slate-300 truncate mt-0.5">
+            <p className={`text-[11px] truncate mt-0.5 ${isNavy ? 'text-white/85' : 'text-slate-300'}`}>
               {displayStats.totalCount} records • {displayStats.pendingCount} pending
             </p>
           </div>
@@ -207,7 +193,11 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
           <button
             type="button"
             onClick={logout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 transition-all"
+            className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+              isNavy
+                ? 'text-white hover:bg-white/15 border-white/30'
+                : 'text-slate-300 hover:text-white hover:bg-white/10 border-white/10'
+            }`}
           >
             <LogOut className="w-4 h-4" />
             Sign Out
