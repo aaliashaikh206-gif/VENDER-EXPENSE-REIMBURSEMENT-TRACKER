@@ -20,7 +20,7 @@ import { DEPARTMENTS, ROLES } from '../data/constants';
 export function LoginSignup({ initialMode = 'login' }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { login, register, demoLogin, authLoading } = useExpenses();
+  const { login, register, authLoading } = useExpenses();
 
   const [mode, setMode] = useState(
     location.pathname === '/signup' ? 'signup' : initialMode
@@ -388,32 +388,6 @@ export function LoginSignup({ initialMode = 'login' }) {
             </form>
           )}
 
-          {/* Quick Demo Access */}
-          <div className="mt-7 pt-6 border-t border-slate-200/80 dark:border-slate-800">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 text-center">
-              Quick Demo Access
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={() => demoLogin(ROLES.EMPLOYEE)}
-                className="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 transition-all"
-              >
-                <UserCircle2 className="w-4 h-4 text-royal-600" />
-                Demo Employee View
-              </button>
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={() => demoLogin(ROLES.MANAGER)}
-                className="h-10 px-4 rounded-xl border border-navy-950/20 dark:border-blue-500/30 bg-navy-950/5 dark:bg-blue-950/30 hover:bg-navy-950/10 dark:hover:bg-blue-950/50 text-xs font-semibold text-navy-950 dark:text-blue-300 inline-flex items-center justify-center gap-2 transition-all"
-              >
-                <Briefcase className="w-4 h-4 text-navy-950 dark:text-blue-400" />
-                Demo Manager View
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
