@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+::selection {
+  background: #4f46e5;
+  color: white;
+}
+
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -9,7 +14,7 @@
   }
 
   body {
-    @apply bg-[#F8FAFC] text-slate-800 dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-[#F4F7FB] text-slate-800 dark:bg-[#0B1120] dark:text-slate-100;
   }
 
   input,
@@ -21,7 +26,7 @@
 
 @layer components {
   .card {
-    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-card transition-all duration-200;
+    @apply bg-white dark:bg-[#111827] rounded-2xl border border-slate-200/70 dark:border-slate-800/90 shadow-card transition-all duration-200;
   }
 
   .card-hover {

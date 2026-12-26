@@ -20,7 +20,7 @@ import { DEPARTMENTS, ROLES } from '../data/constants';
 export function LoginSignup({ initialMode = 'login' }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { login, register, demoLogin, authLoading } = useExpenses();
+  const { login, register, authLoading } = useExpenses();
 
   const [mode, setMode] = useState(
     location.pathname === '/signup' ? 'signup' : initialMode
@@ -85,16 +85,16 @@ export function LoginSignup({ initialMode = 'login' }) {
   };
 
   return (
-    <div className="min-h-screen bg-surface dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#0B1120] flex items-center justify-center p-4 sm:p-6 lg:p-10">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-card-hover">
         {/* Left Brand Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#111827] via-[#172554] to-[#4338CA] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
           <div className="absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
 
           <div className="relative">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center shadow-lg shadow-royal-600/30">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-950/30">
                 <ShieldCheck className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -388,32 +388,6 @@ export function LoginSignup({ initialMode = 'login' }) {
             </form>
           )}
 
-          {/* Quick Demo Access */}
-          <div className="mt-7 pt-6 border-t border-slate-200/80 dark:border-slate-800">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 text-center">
-              Quick Demo Access
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={() => demoLogin(ROLES.EMPLOYEE)}
-                className="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 transition-all"
-              >
-                <UserCircle2 className="w-4 h-4 text-royal-600" />
-                Demo Employee View
-              </button>
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={() => demoLogin(ROLES.MANAGER)}
-                className="h-10 px-4 rounded-xl border border-navy-950/20 dark:border-blue-500/30 bg-navy-950/5 dark:bg-blue-950/30 hover:bg-navy-950/10 dark:hover:bg-blue-950/50 text-xs font-semibold text-navy-950 dark:text-blue-300 inline-flex items-center justify-center gap-2 transition-all"
-              >
-                <Briefcase className="w-4 h-4 text-navy-950 dark:text-blue-400" />
-                Demo Manager View
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

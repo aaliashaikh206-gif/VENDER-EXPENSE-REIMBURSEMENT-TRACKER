@@ -20,6 +20,8 @@ export const STATUSES = ['Pending', 'Approved', 'Rejected'];
 export const ROLES = {
   EMPLOYEE: 'Employee',
   MANAGER: 'Manager',
+  ADMIN: 'Admin',
+  SUPER_ADMIN: 'Super Admin',
 };
 
 export const CATEGORY_COLORS = {

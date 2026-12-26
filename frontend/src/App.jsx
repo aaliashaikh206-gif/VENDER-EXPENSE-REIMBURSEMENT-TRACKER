@@ -11,6 +11,8 @@ import { ReportsAnalytics } from './pages/ReportsAnalytics';
 import { Departments } from './pages/Departments';
 import { Settings } from './pages/Settings';
 import { LoginSignup } from './pages/LoginSignup';
+import { Admin } from './pages/Admin';
+import { AdminShell } from './components/layout/AdminShell';
 
 function ProtectedShell({ children }) {
   const { isAuthenticated } = useExpenses();
@@ -26,6 +28,24 @@ function ManagerOnly({ children }) {
     return <Navigate to="/dashboard" replace />;
   }
   return children;
+}
+
+function AdminOnly({ children }) {
+  const { role } = useExpenses();
+  if (role !== ROLES.ADMIN && role !== ROLES.SUPER_ADMIN) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  return children;
+}
+
+function ProtectedAdmin({ children }) {
+  const { isAuthenticated } = useExpenses();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return (
+    <AdminOnly>
+      <AdminShell>{children}</AdminShell>
+    </AdminOnly>
+  );
 }
 
 export default function App() {
@@ -117,6 +137,13 @@ export default function App() {
             </ProtectedShell>
           }
         />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedAdmin><Admin /></ProtectedAdmin>
+          }
+        />
+        <Route path="/admin/:section" element={<ProtectedAdmin><Admin /></ProtectedAdmin>} />
 
         <Route
           path="*"
