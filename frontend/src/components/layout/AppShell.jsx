@@ -27,7 +27,7 @@ export function AppShell({ children }) {
     <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#0B1120] flex">
       <Sidebar isMobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-[232px]">
         <TopBar onOpenMobile={() => setMobileOpen(true)} />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">

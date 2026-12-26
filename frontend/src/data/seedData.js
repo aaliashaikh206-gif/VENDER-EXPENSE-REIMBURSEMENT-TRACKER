@@ -51,7 +51,7 @@ export const DEFAULT_COMPANY = {
 };
 
 export const DEFAULT_SETTINGS = {
-  theme: 'light',
+  theme: 'dark',
   sidebarStyle: 'navy',
   tableDensity: 'comfortable',
   notifications: {

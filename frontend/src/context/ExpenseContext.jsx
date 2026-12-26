@@ -153,7 +153,7 @@ export function ExpenseProvider({ children }) {
       if (compRes?.company) setCompany(compRes.company);
       if (setRes?.settings) {
         setSettings({
-          theme: setRes.settings.theme || 'light',
+          theme: setRes.settings.theme || 'dark',
           sidebarStyle: setRes.settings.sidebarStyle || 'navy',
           tableDensity: setRes.settings.tableDensity || 'comfortable',
           notifications: {

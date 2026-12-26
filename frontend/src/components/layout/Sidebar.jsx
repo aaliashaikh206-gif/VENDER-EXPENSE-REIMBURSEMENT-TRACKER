@@ -42,8 +42,8 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
   const isNavy = settings.sidebarStyle !== 'slate';
   const sidebarBg = isNavy
-    ? 'bg-[#111827] border-slate-800'
-    : 'bg-[#0F172A] border-slate-800';
+    ? 'bg-[#11182a] border-white/[0.055]'
+    : 'bg-[#0c1221] border-white/[0.055]';
 
   const handleNav = (id) => {
     navigateTo(id);
@@ -62,7 +62,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 ${sidebarBg} border-r text-slate-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[232px] ${sidebarBg} border-r text-slate-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
