@@ -15,6 +15,7 @@ import {
   UserCircle2,
 } from 'lucide-react';
 import { useExpenses } from '../context/ExpenseContext';
+import { api } from '../utils/api';
 import { DEPARTMENTS, ROLES } from '../data/constants';
 
 export function LoginSignup({ initialMode = 'login' }) {
@@ -31,6 +32,11 @@ export function LoginSignup({ initialMode = 'login' }) {
   // Login state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState('');
+  const [resetEmployeeId, setResetEmployeeId] = useState('');
+  const [resetPassword, setResetPassword] = useState('');
+  const [resetSuccess, setResetSuccess] = useState('');
 
   // Signup state
   const [name, setName] = useState('');
@@ -82,6 +88,23 @@ export function LoginSignup({ initialMode = 'login' }) {
       title: title.trim() || (role === ROLES.MANAGER ? 'Department Manager' : 'Team Member'),
     });
     if (!res.ok) setError(res.error || 'Could not create account.');
+  };
+
+  const handlePasswordReset = async (e) => {
+    e.preventDefault();
+    setError('');
+    setResetSuccess('');
+    if (!resetEmail.trim() || !resetEmployeeId.trim() || resetPassword.length < 6) {
+      setError('Enter your email, employee ID, and a new password of at least 6 characters.');
+      return;
+    }
+    try {
+      const result = await api.auth.resetPassword(resetEmail.trim(), resetEmployeeId.trim(), resetPassword);
+      setResetSuccess(result.message);
+      setResetPassword('');
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -147,6 +170,55 @@ export function LoginSignup({ initialMode = 'login' }) {
                   </p>
                 </div>
               </div>
+
+              {resetOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+                  <form onSubmit={handlePasswordReset} className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+                    <div className="mb-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-400">Account recovery</p>
+                      <h2 className="mt-1 text-xl font-bold text-white">Reset your password</h2>
+                      <p className="mt-1 text-xs text-slate-400">Enter the email and employee ID linked to your account.</p>
+                    </div>
+                    {resetSuccess && (
+                      <div className="mb-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
+                        {resetSuccess}
+                      </div>
+                    )}
+                    <div className="space-y-3">
+                      <input
+                        type="email"
+                        value={resetEmail}
+                        onChange={(event) => setResetEmail(event.target.value)}
+                        placeholder="Registered work email"
+                        className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
+                      />
+                      <input
+                        type="text"
+                        value={resetEmployeeId}
+                        onChange={(event) => setResetEmployeeId(event.target.value)}
+                        placeholder="Employee ID (for example EMP-1234)"
+                        className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
+                      />
+                      <input
+                        type="password"
+                        value={resetPassword}
+                        onChange={(event) => setResetPassword(event.target.value)}
+                        placeholder="New password (min. 6 characters)"
+                        className="h-11 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-violet-500"
+                      />
+                    </div>
+                    {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
+                    <div className="mt-5 flex justify-end gap-2">
+                      <button type="button" onClick={() => setResetOpen(false)} className="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800">
+                        Cancel
+                      </button>
+                      <button type="submit" className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-500">
+                        Reset Password
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
             </div>
           </div>
 
@@ -219,9 +291,23 @@ export function LoginSignup({ initialMode = 'login' }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Password
-                </label>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Password
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setResetOpen(true);
+                      setError('');
+                      setResetSuccess('');
+                      setResetEmail(loginEmail);
+                    }}
+                    className="text-xs font-bold text-violet-600 hover:text-violet-500"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input

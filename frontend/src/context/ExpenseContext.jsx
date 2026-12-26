@@ -255,27 +255,12 @@ export function ExpenseProvider({ children }) {
         navigate('/dashboard');
         return { ok: true };
       } catch (err) {
-        const name = email
-          .split('@')[0]
-          .split(/[._-]/)
-          .filter(Boolean)
-          .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-          .join(' ') || 'Demo User';
-        setProfile((prev) => ({
-          ...prev,
-          name,
-          email,
-        }));
-        setAuthToken('offline-demo');
-        setBackendConnected(false);
-        setIsAuthenticated(true);
         addToast({
-          type: 'info',
-          title: `Offline Sign-in (${role})`,
-          message: 'Backend unavailable — using local browser storage.',
+          type: 'error',
+          title: 'Sign-in failed',
+          message: err.message || 'Invalid email or password.',
         });
-        navigate('/dashboard');
-        return { ok: true };
+        return { ok: false, error: err.message || 'Invalid email or password.' };
       } finally {
         setAuthLoading(false);
       }
@@ -299,24 +284,12 @@ export function ExpenseProvider({ children }) {
         navigate('/dashboard');
         return { ok: true };
       } catch (err) {
-        setProfile((prev) => ({
-          ...prev,
-          name: payload.name,
-          email: payload.email,
-          title: payload.title || prev.title,
-          department: payload.departmentName || payload.department || prev.department,
-        }));
-        setRole(payload.role === ROLES.MANAGER ? ROLES.MANAGER : ROLES.EMPLOYEE);
-        setAuthToken('offline-demo');
-        setBackendConnected(false);
-        setIsAuthenticated(true);
         addToast({
-          type: 'success',
-          title: 'Account Created Locally',
-          message: `Welcome to FinLedger, ${payload.name.split(' ')[0]}!`,
+          type: 'error',
+          title: 'Account creation failed',
+          message: err.message,
         });
-        navigate('/dashboard');
-        return { ok: true };
+        return { ok: false, error: err.message };
       } finally {
         setAuthLoading(false);
       }

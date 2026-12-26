@@ -36,6 +36,11 @@ async function request(path, options = {}) {
 export const api = {
   auth: {
     demoLogin: () => request('/auth/demo-login', { method: 'POST' }),
+    resetPassword: (email, employeeId, password) =>
+      request('/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ email, employeeId, password }),
+      }),
     login: (email, password) =>
       request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
     register: (payload) =>

@@ -42,8 +42,8 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
   const isNavy = settings.sidebarStyle !== 'slate';
   const sidebarBg = isNavy
-    ? 'bg-[#111827] border-slate-800'
-    : 'bg-[#0F172A] border-slate-800';
+    ? 'bg-[#11182a] border-white/[0.055]'
+    : 'bg-[#0c1221] border-white/[0.055]';
 
   const handleNav = (id) => {
     navigateTo(id);
@@ -62,7 +62,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 ${sidebarBg} border-r text-slate-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[232px] ${sidebarBg} border-r text-slate-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -80,7 +80,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
               <p className="text-sm font-bold text-white leading-tight tracking-tight">
                 FinLedger
               </p>
-              <p className="text-[11px] text-blue-200/75 truncate">
+              <p className="text-[11px] text-slate-300 truncate">
                 Expense &amp; Reimburse
               </p>
             </div>
@@ -98,7 +98,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
 
         {/* Navigation Links */}
         <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1">
-          <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-blue-200/50">
+          <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
             {isAdmin ? 'Owner & Admin Menu' : isManager ? 'Manager Menu' : 'Employee Menu'}
           </p>
           {navItems.map((item) => {
@@ -112,7 +112,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
                 className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-950/30'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
@@ -140,7 +140,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
           })}
           {isAdmin && (
             <div className="pt-4 mt-4 border-t border-white/[0.08]">
-              <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-indigo-300/70">
+              <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
                 Executive Control
               </p>
               <button
@@ -154,7 +154,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
               >
                 <span className="flex items-center gap-3">
                   <ShieldCheck className="w-[18px] h-[18px]" />
-                  <span>{role === ROLES.SUPER_ADMIN ? 'Owner Console' : 'Admin Panel'}</span>
+                  <span>Admin Dashboard</span>
                 </span>
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]" />
               </button>
@@ -166,7 +166,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
         <div className="p-4 border-t border-white/10 space-y-2.5">
           <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200/70">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
                 Active Role
               </span>
               <span
@@ -178,13 +178,13 @@ export function Sidebar({ isMobileOpen, onCloseMobile }) {
                       : 'bg-blue-500/20 text-blue-200 border border-blue-400/30'
                 }`}
               >
-                {role}
+                {isAdmin ? 'Administrator' : role}
               </span>
             </div>
             <p className="mt-1.5 text-xs font-semibold text-white truncate">
               {company.name}
             </p>
-            <p className="text-[11px] text-blue-200/60 truncate mt-0.5">
+            <p className="text-[11px] text-slate-300 truncate mt-0.5">
               {displayStats.totalCount} records • {displayStats.pendingCount} pending
             </p>
           </div>

@@ -6,7 +6,6 @@ import {
   CheckCheck,
   CheckCircle2,
   Clock,
-  Grid2X2,
   Menu,
   Moon,
   Search,
@@ -86,14 +85,6 @@ export function TopBar({ onOpenMobile }) {
           aria-label="Open navigation menu"
         >
           <Menu className="w-5 h-5" />
-        </button>
-
-        <button
-          type="button"
-          className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/[0.045] hover:text-white"
-          aria-label="Open workspace grid"
-        >
-          <Grid2X2 className="h-4 w-4" />
         </button>
 
         <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-[280px]">
@@ -234,11 +225,11 @@ export function TopBar({ onOpenMobile }) {
             {getInitials(profile.name)}
           </div>
           <div className="hidden xl:block leading-tight max-w-[140px]">
-            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+            <p className="text-xs font-bold text-white truncate">
               {profile.name}
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              {role} • {profile.department}
+            <p className="text-[11px] text-slate-400 truncate">
+              {(role === ROLES.ADMIN || role === ROLES.SUPER_ADMIN) ? 'Administrator' : role} • {profile.department}
             </p>
           </div>
         </button>

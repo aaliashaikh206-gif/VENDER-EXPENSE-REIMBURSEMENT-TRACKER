@@ -114,6 +114,41 @@ router.post('/login', async (req, res) => {
       token,
       user: serializeUser(user, user.department?.name || 'Finance'),
     });
+
+    router.post('/reset-password', async (req, res, next) => {
+      try {
+        const email = String(req.body?.email || '').toLowerCase().trim();
+        const employeeId = String(req.body?.employeeId || '').trim();
+        const password = String(req.body?.password || '');
+
+        if (!email || !employeeId || !password) {
+          return res.status(400).json({ error: 'Email, employee ID, and new password are required' });
+        }
+        if (password.length < 6) {
+          return res.status(400).json({ error: 'Password must be at least 6 characters' });
+        }
+
+        const user = await User.findOne({ email, employeeId }).select('+passwordHash');
+        if (!user) {
+          return res.status(404).json({ error: 'Email and employee ID do not match an account' });
+        }
+
+        user.passwordHash = await bcrypt.hash(password, 10);
+        await user.save();
+        await ActivityLog.create({
+          company: user.company,
+          actor: user._id,
+          actorName: user.name,
+          action: 'PASSWORD_RESET',
+          entityType: 'User',
+          entityId: user._id.toString(),
+        });
+
+        res.json({ ok: true, message: 'Password reset successfully. You can now sign in.' });
+      } catch (err) {
+        next(err);
+      }
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
