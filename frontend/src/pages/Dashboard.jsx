@@ -148,31 +148,47 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Reference-style welcome hero */}
-      <div className="relative overflow-hidden rounded-xl border border-white/[0.06] bg-[#151d2f] px-5 py-5 sm:px-6">
-        <div className="absolute right-0 top-0 h-full w-[38%] bg-gradient-to-l from-violet-500/[0.08] to-transparent" />
-        <div className="relative flex items-center justify-between gap-6">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-400">FinLedger / Dashboard</p>
-            <h2 className="mt-1.5 text-xl font-bold tracking-tight text-white">
+      {/* Header Banner */}
+      <div className="rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 text-white p-6 sm:p-7 shadow-card relative overflow-hidden">
+        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
+        <div className="absolute right-12 -bottom-16 w-48 h-48 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
+
+        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-slate-100 text-[11px] font-semibold mb-2.5">
+              <TrendingUp className="w-3.5 h-3.5" />
+              {role} Console • Approval Rate {approvalRate}%
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
               {profile?.name?.trim()
                 ? `Welcome back, ${profile.name.trim().split(' ')[0]}`
                 : 'Welcome to FinLedger'}
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
-              {role} console • Approval rate {approvalRate}% • {stats.pendingCount} items awaiting review
+            <p className="mt-1.5 text-sm text-slate-200/90 max-w-xl">
+              Track vendor payouts, monitor department spend, and process reimbursement approvals
+              in real time.
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => navigateTo(role === ROLES.MANAGER ? 'approvals' : 'submit')}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-violet-950/20 transition hover:-translate-y-0.5"
+              onClick={() => navigateTo('submit')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-navy-950 hover:bg-[#FAF7F2] font-semibold text-sm shadow-sm transition-all"
             >
-              {role === ROLES.MANAGER ? <ClipboardCheck className="h-3.5 w-3.5" /> : <FilePlus2 className="h-3.5 w-3.5" />}
-              {role === ROLES.MANAGER ? 'Review Requests' : 'Submit Expense'}
+              <FilePlus2 className="w-4 h-4" />
+              Submit Expense
             </button>
-          </div>
-          <div className="hidden h-28 w-28 shrink-0 items-center justify-center rounded-full border border-violet-400/10 bg-violet-500/[0.06] text-5xl sm:flex" aria-hidden="true">
-            <span className="drop-shadow-[0_8px_18px_rgba(139,92,246,0.35)]">🎁</span>
+            {role === ROLES.MANAGER && (
+              <button
+                type="button"
+                onClick={() => navigateTo('approvals')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+              >
+                <ClipboardCheck className="w-4 h-4" />
+                Review Queue ({stats.pendingCount})
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -432,7 +448,7 @@ export function Dashboard() {
                   <tr
                     key={exp.id}
                     onClick={() => setSelectedExpenseId(exp.id)}
-                    className="hover:bg-blue-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                    className="hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
                   >
                     <td className="px-5 py-3.5">
                       <p className="font-semibold text-slate-900 dark:text-white leading-tight truncate max-w-[180px]">

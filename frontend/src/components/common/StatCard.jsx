@@ -12,7 +12,7 @@ export function StatCard({
       iconBg: 'bg-navy-950/10 text-navy-950 dark:bg-indigo-950/70 dark:text-indigo-200',
       ring: 'hover:border-navy-800/30',
       badge: 'bg-navy-50 text-navy-950 dark:bg-indigo-950/60 dark:text-indigo-200',
-      bar: 'from-slate-900 to-indigo-600',
+      bar: 'from-navy-950 to-royal-600',
     },
     blue: {
       iconBg: 'bg-royal-50 text-royal-600 dark:bg-blue-950/60 dark:text-blue-300',

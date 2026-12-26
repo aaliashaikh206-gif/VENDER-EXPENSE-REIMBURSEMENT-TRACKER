@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 ::selection {
-  background: #4f46e5;
+  background: #881337;
   color: white;
 }
 
@@ -14,7 +14,7 @@
   }
 
   body {
-    @apply bg-[#F4F7FB] text-slate-800 dark:bg-[#0B1120] dark:text-slate-100;
+    @apply bg-[#FAF7F2] text-slate-800 dark:bg-[#0B1120] dark:text-slate-100;
   }
 
   input,
@@ -26,11 +26,11 @@
 
 @layer components {
   .card {
-    @apply bg-white dark:bg-[#111827] rounded-2xl border border-slate-200/70 dark:border-slate-800/90 shadow-card transition-all duration-200;
+    @apply bg-white dark:bg-[#111827] rounded-2xl border border-[#E6E0D4] dark:border-slate-800/90 shadow-card transition-all duration-200;
   }
 
   .card-hover {
-    @apply hover:shadow-card-hover hover:border-slate-300/80 dark:hover:border-slate-700;
+    @apply hover:shadow-card-hover hover:border-[#D5CDBC] dark:hover:border-slate-700;
   }
 
   .btn-primary {

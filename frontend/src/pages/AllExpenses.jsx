@@ -348,7 +348,7 @@ export function AllExpenses() {
                     <tr
                       key={exp.id}
                       onClick={() => setSelectedExpenseId(exp.id)}
-                      className="hover:bg-blue-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                      className="hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
                     >
                       <td className={`px-5 ${rowPad} whitespace-nowrap`}>
                         <div className="flex items-center gap-1.5">

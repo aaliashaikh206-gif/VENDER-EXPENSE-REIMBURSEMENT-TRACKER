@@ -139,7 +139,7 @@ export function ApprovalQueue() {
         </div>
 
         <div className="card p-4 flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-blue-50 text-royal-600 dark:bg-blue-950/60 dark:text-blue-300">
+          <div className="p-3 rounded-xl bg-rose-50 text-royal-600 dark:bg-rose-950/60 dark:text-rose-300">
             <FileText className="w-5 h-5" />
           </div>
           <div>

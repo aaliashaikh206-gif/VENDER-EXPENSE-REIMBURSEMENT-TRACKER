@@ -7,7 +7,7 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 /**
  * Connects to MongoDB using the MONGODB_URI environment variable.
  */
-export async function connectDB() {
+export async function connectDB(dbName = process.env.MONGODB_DB_NAME || 'vendor_expense_tracker') {
   const uri = process.env.MONGODB_URI;
   if (!uri || uri === 'your_mongodb_connection_string_here') {
     throw new Error(
@@ -16,7 +16,7 @@ export async function connectDB() {
   }
 
   const conn = await mongoose.connect(uri, {
-    dbName: 'vendor_expense_tracker',
+    dbName,
   });
   console.log(`MongoDB connected: ${conn.connection.host}`);
   return conn;

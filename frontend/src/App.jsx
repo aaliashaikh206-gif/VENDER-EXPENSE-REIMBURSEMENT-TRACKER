@@ -11,8 +11,8 @@ import { ReportsAnalytics } from './pages/ReportsAnalytics';
 import { Departments } from './pages/Departments';
 import { Settings } from './pages/Settings';
 import { LoginSignup } from './pages/LoginSignup';
-import { Admin } from './pages/Admin';
-import { AdminShell } from './components/layout/AdminShell';
+import { AdminUsers } from './pages/AdminUsers';
+import { AdminTransactions } from './pages/AdminTransactions';
 
 function ProtectedShell({ children }) {
   const { isAuthenticated } = useExpenses();
@@ -36,16 +36,6 @@ function AdminOnly({ children }) {
     return <Navigate to="/dashboard" replace />;
   }
   return children;
-}
-
-function ProtectedAdmin({ children }) {
-  const { isAuthenticated } = useExpenses();
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return (
-    <AdminOnly>
-      <AdminShell>{children}</AdminShell>
-    </AdminOnly>
-  );
 }
 
 export default function App() {
@@ -139,11 +129,28 @@ export default function App() {
         />
         <Route
           path="/admin"
+          element={<Navigate to="/dashboard" replace />}
+        />
+        <Route
+          path="/admin/users"
           element={
-            <ProtectedAdmin><Admin /></ProtectedAdmin>
+            <ProtectedShell>
+              <AdminOnly>
+                <AdminUsers />
+              </AdminOnly>
+            </ProtectedShell>
           }
         />
-        <Route path="/admin/:section" element={<ProtectedAdmin><Admin /></ProtectedAdmin>} />
+        <Route
+          path="/admin/transactions"
+          element={
+            <ProtectedShell>
+              <AdminOnly>
+                <AdminTransactions />
+              </AdminOnly>
+            </ProtectedShell>
+          }
+        />
 
         <Route
           path="*"

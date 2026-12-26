@@ -25,9 +25,9 @@ export const ROLES = {
 };
 
 export const CATEGORY_COLORS = {
-  Travel: '#2563EB',
-  Food: '#F59E0B',
-  Software: '#172554',
+  Travel: '#9F1239',
+  Food: '#D97706',
+  Software: '#4A0E1C',
   'Office Supplies': '#0D9488',
   Accommodation: '#7C3AED',
   Other: '#64748B',
@@ -43,9 +43,9 @@ export const CATEGORY_BADGE_STYLES = {
 };
 
 export const DEPARTMENT_COLORS = {
-  IT: '#2563EB',
+  IT: '#881337',
   HR: '#0D9488',
-  Finance: '#172554',
+  Finance: '#4A0E1C',
   Marketing: '#7C3AED',
   Operations: '#D97706',
 };
@@ -55,9 +55,9 @@ export const DEPARTMENT_META = {
     description: 'Cloud infrastructure, SaaS tools, developer hardware, and cybersecurity vendors.',
     head: 'Vikram Deshmukh',
     costCenter: 'CC-1010',
-    accent: 'from-blue-600 to-navy-950',
-    softBg: 'bg-blue-50 dark:bg-blue-950/40',
-    softText: 'text-blue-700 dark:text-blue-300',
+    accent: 'from-royal-600 to-navy-950',
+    softBg: 'bg-rose-50 dark:bg-rose-950/40',
+    softText: 'text-rose-800 dark:text-rose-300',
   },
   HR: {
     description: 'Recruitment agencies, employee onboarding, team offsites, and wellness programs.',

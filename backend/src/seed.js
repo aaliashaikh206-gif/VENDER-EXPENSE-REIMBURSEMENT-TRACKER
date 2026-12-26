@@ -75,6 +75,28 @@ export async function seedDatabase() {
     notifications: DEFAULT_SETTINGS.notifications,
   });
 
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    const adminUser = await User.create({
+      company: company._id,
+      department: departmentDocs.Finance?._id,
+      employeeId: 'ADM-0001',
+      name: 'System Administrator',
+      email: process.env.ADMIN_EMAIL.toLowerCase().trim(),
+      passwordHash: adminPasswordHash,
+      title: 'Platform Administrator',
+      role: 'Admin',
+    });
+
+    await UserSettings.create({
+      user: adminUser._id,
+      theme: DEFAULT_SETTINGS.theme,
+      sidebarStyle: DEFAULT_SETTINGS.sidebarStyle,
+      tableDensity: DEFAULT_SETTINGS.tableDensity,
+      notifications: DEFAULT_SETTINGS.notifications,
+    });
+  }
+
   const createdExpenses = {};
   for (const item of INITIAL_EXPENSES) {
     const exp = await Expense.create({

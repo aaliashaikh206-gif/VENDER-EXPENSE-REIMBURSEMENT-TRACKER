@@ -52,7 +52,7 @@ async function generateExpenseCode(companyId) {
 router.get('/', protect, async (req, res, next) => {
   try {
     const query = { company: req.user.company };
-    if (req.user.role !== 'Manager') {
+    if (req.user.role !== 'Manager' && req.user.role !== 'Admin' && req.user.role !== 'Super Admin') {
       query.submittedBy = req.user._id;
     }
     if (req.query.status) query.status = req.query.status;
@@ -109,6 +109,7 @@ router.post('/', protect, async (req, res, next) => {
       return res.status(400).json({ error: 'Amount must be greater than zero' });
     }
 
+    const isAdminSubmitter = req.user.role === 'Admin' || req.user.role === 'Super Admin';
     const expenseCode = await generateExpenseCode(req.user.company);
     const created = await Expense.create({
       expenseCode,
@@ -122,13 +123,20 @@ router.post('/', protect, async (req, res, next) => {
       category,
       amount: numericAmount,
       date,
-      status: 'Pending',
+      status: isAdminSubmitter ? 'Approved' : 'Pending',
       receiptName: receiptName || '',
       receiptType: receiptType || '',
       receiptSize: Number(receiptSize) || 0,
       receiptUrl: receiptPreview || '',
       receiptNote: (receiptNote || '').trim(),
       description: (description || '').trim(),
+      ...(isAdminSubmitter
+        ? {
+            reviewedBy: req.user._id,
+            reviewedByName: req.user.name,
+            reviewedAt: new Date(),
+          }
+        : {}),
     });
 
     // Notify managers in the company (excluding the submitter)

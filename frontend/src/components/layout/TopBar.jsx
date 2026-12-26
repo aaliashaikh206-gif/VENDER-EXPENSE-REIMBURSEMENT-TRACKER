@@ -26,7 +26,8 @@ const PAGE_TITLES = {
   reports: 'Reports & Analytics',
   departments: 'Departments',
   settings: 'Settings',
-  admin: 'Admin Dashboard',
+  adminUsers: 'Users',
+  adminTransactions: 'Transactions',
 };
 
 export function TopBar({ onOpenMobile }) {
@@ -75,20 +76,26 @@ export function TopBar({ onOpenMobile }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-[#0c1221]/95 backdrop-blur-xl border-b border-white/[0.055] px-4 sm:px-5 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-30 h-[72px] bg-[#FFFEFC]/95 dark:bg-slate-900/95 backdrop-blur border-b border-[#E6E0D4] dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       {/* Left: mobile menu + page title / search */}
       <div className="flex items-center gap-3 min-w-0 flex-1">
         <button
           type="button"
           onClick={onOpenMobile}
-          className="lg:hidden p-2 -ml-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="lg:hidden p-2 -ml-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-[#F3EFE6] dark:hover:bg-slate-800"
           aria-label="Open navigation menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-[280px]">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="hidden xl:block shrink-0 mr-2">
+          <h1 className="text-base font-bold text-navy-950 dark:text-white leading-tight">
+            {PAGE_TITLES[activePage] || 'Dashboard'}
+          </h1>
+        </div>
+
+        <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={globalSearch}
@@ -100,26 +107,25 @@ export function TopBar({ onOpenMobile }) {
               }
             }}
             placeholder="Search vendor, ID, or employee... (Enter)"
-            className="w-full h-9 pl-10 pr-4 rounded-lg bg-white/[0.025] border border-white/[0.06] focus:border-violet-400/50 text-xs text-slate-100 placeholder:text-slate-600 transition-all"
+            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F3EFE6] dark:bg-slate-800 border border-[#E6E0D4] dark:border-transparent focus:border-royal-600 focus:bg-white dark:focus:bg-slate-900 focus:ring-4 focus:ring-royal-600/10 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 transition-all"
           />
         </form>
       </div>
 
       {/* Right controls */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button type="button" className="hidden md:flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-white/[0.045] hover:text-slate-200" aria-label="Appearance">
-          <Moon className="h-4 w-4" />
-        </button>
-        <button type="button" onClick={() => navigateTo('settings')} className="hidden md:flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-white/[0.045] hover:text-slate-200" aria-label="Settings">
-          <Settings className="h-4 w-4" />
-        </button>
+        {/* Current Date */}
+        <div className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F4EC] dark:bg-slate-800/70 border border-[#E6E0D4] dark:border-slate-700/70 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <Calendar className="w-3.5 h-3.5 text-royal-600 dark:text-blue-400" />
+          <span>{currentDateLabel}</span>
+        </div>
 
         {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
-            className="relative p-2.5 rounded-lg bg-white/[0.025] hover:bg-white/[0.055] border border-white/[0.06] text-slate-400 hover:text-white transition-colors"
+            className="relative p-2.5 rounded-xl bg-[#F7F4EC] dark:bg-slate-800/70 hover:bg-[#EFE9DC] dark:hover:bg-slate-800 border border-[#E6E0D4] dark:border-slate-700/70 text-slate-600 dark:text-slate-300 transition-colors"
             aria-label="Notifications"
           >
             <Bell className="w-[18px] h-[18px]" />
@@ -218,17 +224,17 @@ export function TopBar({ onOpenMobile }) {
         <button
           type="button"
           onClick={() => navigateTo('settings')}
-          className="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2 py-1 rounded-lg border border-white/[0.06] bg-white/[0.025] hover:bg-white/[0.055] transition-colors text-left"
+          className="flex items-center gap-2.5 pl-1.5 pr-2 sm:pr-3 py-1.5 rounded-xl border border-[#E6E0D4] dark:border-slate-700 bg-[#F7F4EC] dark:bg-slate-800/70 hover:bg-[#EFE9DC] dark:hover:bg-slate-800 transition-colors text-left"
           title="Open profile & settings"
         >
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-950 to-royal-600 text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">
             {getInitials(profile.name)}
           </div>
           <div className="hidden xl:block leading-tight max-w-[140px]">
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
               {profile.name}
             </p>
-            <p className="text-[11px] text-slate-400 truncate">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
               {(role === ROLES.ADMIN || role === ROLES.SUPER_ADMIN) ? 'Administrator' : role} • {profile.department}
             </p>
           </div>

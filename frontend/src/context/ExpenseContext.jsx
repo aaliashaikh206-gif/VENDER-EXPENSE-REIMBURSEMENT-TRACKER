@@ -30,7 +30,8 @@ export const PAGE_ROUTES = {
   reports: '/reports',
   departments: '/departments',
   settings: '/settings',
-  admin: '/admin',
+  adminUsers: '/admin/users',
+  adminTransactions: '/admin/transactions',
   login: '/login',
   signup: '/signup',
 };
@@ -722,9 +723,17 @@ export function ExpenseProvider({ children }) {
     });
   }, [addToast, backendConnected, hydrateFromBackend]);
 
-  // Role-scoped expenses: Employee sees only their own; Manager sees all
+  // Role-scoped expenses:
+  // - On /my-expenses, always show only the logged-in user's own expenses (including Admin)
+  // - On Dashboard & Reports, Manager and Admin see all company expenses; Employee sees only their own
   const visibleExpenses = useMemo(() => {
-    if (role === ROLES.MANAGER) return expenses;
+    const isMyExpensesRoute = location.pathname === '/my-expenses';
+    if (
+      !isMyExpensesRoute &&
+      (role === ROLES.MANAGER || role === ROLES.ADMIN || role === ROLES.SUPER_ADMIN)
+    ) {
+      return expenses;
+    }
     const myEmail = (profile.email || '').toLowerCase().trim();
     const myName = (profile.name || '').toLowerCase().trim();
     return expenses.filter(
@@ -732,7 +741,7 @@ export function ExpenseProvider({ children }) {
         (myEmail && (e.employeeEmail || '').toLowerCase().trim() === myEmail) ||
         (myName && (e.employee || '').toLowerCase().trim() === myName)
     );
-  }, [expenses, profile.email, profile.name, role]);
+  }, [expenses, location.pathname, profile.email, profile.name, role]);
 
   const computeStats = useCallback(
     (list) => {

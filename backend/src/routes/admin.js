@@ -192,10 +192,20 @@ router.get('/expenses', async (req, res, next) => {
       ];
     }
 
-    const [expenses, total] = await Promise.all([
-      Expense.find(query).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    const [rawExpenses, total] = await Promise.all([
+      Expense.find(query)
+        .populate('submittedBy', 'role')
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
       Expense.countDocuments(query),
     ]);
+    const expenses = rawExpenses.map((e) => ({
+      ...e,
+      id: e.expenseCode,
+      submittedByRole: e.submittedBy?.role || 'Employee',
+    }));
     res.json({
       expenses,
       pagination: { page, limit, total, pages: Math.ceil(total / limit) },

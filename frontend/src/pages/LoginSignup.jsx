@@ -108,28 +108,28 @@ export function LoginSignup({ initialMode = 'login' }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] dark:bg-[#0B1120] flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-card-hover">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-[#E6E0D4] dark:border-slate-800 shadow-card-hover">
         {/* Left Brand Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-[#111827] via-[#172554] to-[#4338CA] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
           <div className="absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-royal-500/20 blur-2xl pointer-events-none" />
 
           <div className="relative">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-950/30">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center shadow-lg shadow-royal-600/30">
                 <ShieldCheck className="w-6 h-6 text-white" />
               </div>
               <div>
                 <p className="text-lg font-bold tracking-tight leading-tight">FinLedger</p>
-                <p className="text-xs text-blue-200/80">Vendor Expense &amp; Reimburse</p>
+                <p className="text-xs text-slate-300/85">Vendor Expense &amp; Reimburse</p>
               </div>
             </div>
 
             <h1 className="mt-8 text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
               Enterprise expense tracking, simplified.
             </h1>
-            <p className="mt-3 text-sm text-blue-100/80 leading-relaxed">
+            <p className="mt-3 text-sm text-slate-200/85 leading-relaxed">
               Submit vendor receipts, automate manager approvals, and monitor department budgets
               from one unified finance platform.
             </p>
@@ -137,11 +137,11 @@ export function LoginSignup({ initialMode = 'login' }) {
             <div className="mt-8 space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <FilePlus2 className="w-4 h-4 text-blue-200" />
+                  <FilePlus2 className="w-4 h-4 text-white" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">Employee Portal</p>
-                  <p className="text-xs text-blue-100/75">
+                  <p className="text-xs text-slate-200/80">
                     Submit expenses with receipt previews and track personal reimbursement reports.
                   </p>
                 </div>
@@ -161,11 +161,11 @@ export function LoginSignup({ initialMode = 'login' }) {
 
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <BarChart3 className="w-4 h-4 text-blue-200" />
+                  <BarChart3 className="w-4 h-4 text-white" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">Live Analytics &amp; CSV Export</p>
-                  <p className="text-xs text-blue-100/75">
+                  <p className="text-xs text-slate-200/80">
                     Role-scoped dashboards, monthly spending charts, and instant CSV exports.
                   </p>
                 </div>
