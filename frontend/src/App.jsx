@@ -12,6 +12,7 @@ import { Departments } from './pages/Departments';
 import { Settings } from './pages/Settings';
 import { LoginSignup } from './pages/LoginSignup';
 import { Admin } from './pages/Admin';
+import { AdminShell } from './components/layout/AdminShell';
 
 function ProtectedShell({ children }) {
   const { isAuthenticated } = useExpenses();
@@ -35,6 +36,16 @@ function AdminOnly({ children }) {
     return <Navigate to="/dashboard" replace />;
   }
   return children;
+}
+
+function ProtectedAdmin({ children }) {
+  const { isAuthenticated } = useExpenses();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return (
+    <AdminOnly>
+      <AdminShell>{children}</AdminShell>
+    </AdminOnly>
+  );
 }
 
 export default function App() {
@@ -129,13 +140,10 @@ export default function App() {
         <Route
           path="/admin"
           element={
-            <ProtectedShell>
-              <AdminOnly>
-                <Admin />
-              </AdminOnly>
-            </ProtectedShell>
+            <ProtectedAdmin><Admin /></ProtectedAdmin>
           }
         />
+        <Route path="/admin/:section" element={<ProtectedAdmin><Admin /></ProtectedAdmin>} />
 
         <Route
           path="*"
